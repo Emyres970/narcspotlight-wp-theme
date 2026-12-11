@@ -1,0 +1,58 @@
+name: Package WordPress Block Theme
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-theme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+
+      - name: Lint PHP files
+        run: |
+          find . -maxdepth 3 -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Validate theme.json
+        run: |
+          python3 -m json.tool theme.json > /dev/null
+
+      - name: Package installable WordPress theme zip
+        run: |
+          THEME_SLUG="sagely-chic"
+          mkdir -p "build/${THEME_SLUG}"
+          rsync -av --progress . "build/${THEME_SLUG}" \
+            --exclude ".git" \
+            --exclude ".github" \
+            --exclude ".gitignore" \
+            --exclude "build" \
+            --exclude "public" \
+            --exclude "metadata.json" \
+            --exclude "package.json" \
+            --exclude "package-lock.json" \
+            --exclude "preview-server.mjs" \
+            --exclude "README.md" \
+            --exclude "node_modules" \
+            --exclude ".DS_Store" \
+            --exclude "*.zip"
+          cd build
+          zip -r "../${THEME_SLUG}.zip" "${THEME_SLUG}"
+
+      - name: Upload theme artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sagely-chic-theme
+          path: sagely-chic.zip
+          retention-days: 30
