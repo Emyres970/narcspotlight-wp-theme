@@ -1,0 +1,66 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","className":"sagely-inner-main","layout":{"type":"constrained"}} -->
+<main class="wp-block-group alignfull sagely-inner-main">
+	<!-- wp:group {"className":"sagely-single-article","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group sagely-single-article">
+		<!-- wp:post-terms {"term":"category","textColor":"burgundy","fontSize":"small"} /-->
+
+		<!-- wp:post-title {"level":1,"textColor":"burgundy","fontSize":"xx-large"} /-->
+
+		<!-- wp:group {"className":"sagely-single-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+		<div class="wp-block-group sagely-single-meta">
+			<!-- wp:post-author-name {"isLink":true} /-->
+			<!-- wp:post-date /-->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:post-featured-image {"className":"sagely-single-featured"} /-->
+
+		<!-- wp:post-content {"layout":{"type":"constrained"}} /-->
+
+		<!-- wp:separator {"className":"sagely-pagination"} -->
+		<hr class="wp-block-separator has-alpha-channel-opacity sagely-pagination"/>
+		<!-- /wp:separator -->
+
+		<!-- wp:post-terms {"term":"post_tag","prefix":"Tags: ","fontSize":"small"} /-->
+
+		<!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+		<div class="wp-block-group">
+			<!-- wp:post-navigation-link {"type":"previous","label":"← Previous Post"} /-->
+			<!-- wp:post-navigation-link {"label":"Next Post →"} /-->
+		</div>
+		<!-- /wp:group -->
+
+		<!-- wp:comments -->
+		<div class="wp-block-comments">
+			<!-- wp:comments-title /-->
+			<!-- wp:comment-template -->
+				<!-- wp:columns -->
+				<div class="wp-block-columns">
+					<!-- wp:column {"width":"48px"} -->
+					<div class="wp-block-column" style="flex-basis:48px">
+						<!-- wp:avatar {"size":48} /-->
+					</div>
+					<!-- /wp:column -->
+					<!-- wp:column -->
+					<div class="wp-block-column">
+						<!-- wp:comment-author-name /-->
+						<!-- wp:comment-date {"fontSize":"small"} /-->
+						<!-- wp:comment-content /-->
+						<!-- wp:comment-reply-link {"fontSize":"small"} /-->
+					</div>
+					<!-- /wp:column -->
+				</div>
+				<!-- /wp:columns -->
+			<!-- /wp:comment-template -->
+			<!-- wp:comments-pagination /-->
+			<!-- wp:post-comments-form /-->
+		</div>
+		<!-- /wp:comments -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
