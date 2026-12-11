@@ -1,0 +1,53 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","layout":{"type":"default"}} -->
+<main class="wp-block-group alignfull">
+	<!-- wp:group {"align":"full","backgroundColor":"cream","className":"sagely-strip-header","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull sagely-strip-header has-cream-background-color has-background">
+		<!-- wp:group {"className":"sagely-strip-header__inner","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
+		<div class="wp-block-group sagely-strip-header__inner">
+			<!-- wp:heading {"level":1,"textColor":"ink","fontSize":"xx-large"} -->
+			<h1 class="wp-block-heading has-ink-color has-text-color has-xx-large-font-size">Latest Posts</h1>
+			<!-- /wp:heading -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","className":"sagely-feed-section","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull sagely-feed-section">
+		<!-- wp:group {"className":"sagely-feed-frame","layout":{"type":"constrained"}} -->
+		<div class="wp-block-group sagely-feed-frame">
+			<!-- wp:query {"queryId":10,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true}} -->
+			<div class="wp-block-query">
+				<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+					<!-- wp:group {"backgroundColor":"cream","className":"sagely-post-card","layout":{"type":"constrained"}} -->
+					<div class="wp-block-group sagely-post-card has-cream-background-color has-background">
+						<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10"} /-->
+						<!-- wp:post-title {"isLink":true,"level":2,"textColor":"burgundy","fontSize":"medium"} /-->
+						<!-- wp:post-date {"textColor":"muted","fontSize":"small"} /-->
+					</div>
+					<!-- /wp:group -->
+				<!-- /wp:post-template -->
+
+				<!-- wp:query-pagination {"className":"sagely-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+					<!-- wp:query-pagination-previous /-->
+					<!-- wp:query-pagination-numbers /-->
+					<!-- wp:query-pagination-next /-->
+				<!-- /wp:query-pagination -->
+
+				<!-- wp:query-no-results -->
+					<!-- wp:paragraph {"align":"center","textColor":"muted"} -->
+					<p class="has-text-align-center has-muted-color has-text-color">No posts have been published yet.</p>
+					<!-- /wp:paragraph -->
+				<!-- /wp:query-no-results -->
+			</div>
+			<!-- /wp:query -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
