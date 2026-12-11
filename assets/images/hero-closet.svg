@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Curated wardrobe portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ede2"/>
+      <stop offset="100%" stop-color="#dfd3be"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="60" y="60" width="680" height="880" fill="none" stroke="#bea680" stroke-width="2" opacity="0.7"/>
+  <rect x="130" y="130" width="540" height="580" rx="8" fill="#e9e1d2"/>
+  <path d="M220 260 H580 M270 260 V560 M360 260 V530 M440 260 V550 M520 260 V520" stroke="#9e8763" stroke-width="6" stroke-linecap="round"/>
+  <rect x="240" y="295" width="60" height="230" rx="14" fill="#d9cbb3"/>
+  <rect x="330" y="295" width="60" height="205" rx="14" fill="#732a37" opacity="0.85"/>
+  <rect x="410" y="295" width="60" height="225" rx="14" fill="#c7b290"/>
+  <rect x="490" y="295" width="60" height="195" rx="14" fill="#2c2a29" opacity="0.8"/>
+  <text x="400" y="810" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#594a34" letter-spacing="2">HERO EDITORIAL PHOTO</text>
+  <text x="400" y="852" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#7c6c54">Replace in Site Editor</text>
+</svg>
