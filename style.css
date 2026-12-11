@@ -1,0 +1,703 @@
+/*
+Theme Name: Sagely Chic
+Theme URI: https://github.com/Emyres970/narcspotlight-wp-theme
+Author: Sagely Chic Prototype
+Author URI: https://github.com/Emyres970/narcspotlight-wp-theme
+Description: Production-ready WordPress Block Theme (Full Site Editing) modeled after the Sagely Chic editorial homepage and inner templates.
+Version: 1.0.0
+Requires at least: 6.7
+Tested up to: 6.9
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sagely-chic
+Tags: block-patterns, full-site-editing, blog, editorial, grid-layout, custom-colors, custom-menu, featured-images, template-editing
+*/
+
+/* ==========================================================================
+   Global Layout & Base Normalization
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.wp-site-blocks {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* ==========================================================================
+   Header & Two-Part Wordmark
+   ========================================================================== */
+.sagely-header {
+  background-color: var(--wp--preset--color--white);
+  border-bottom: 1px solid #ece8e1;
+  padding: 0.9rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.sagely-header__inner {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 1.25rem;
+}
+
+.sagely-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sagely-logo__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.sagely-logo__first {
+  color: var(--wp--preset--color--ink);
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.sagely-logo__badge {
+  display: inline-block;
+  background-color: var(--wp--preset--color--burgundy);
+  color: var(--wp--preset--color--white);
+  padding: 0.22rem 0.42rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Footer Inverted Wordmark */
+.sagely-logo--inverted .sagely-logo__first {
+  color: var(--wp--preset--color--taupe-gold);
+}
+
+.sagely-logo--inverted .sagely-logo__badge {
+  background-color: var(--wp--preset--color--white);
+  color: var(--wp--preset--color--ink);
+}
+
+.sagely-header__controls {
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+}
+
+.sagely-header-search .wp-block-search__button {
+  background: transparent;
+  border: 0;
+  color: var(--wp--preset--color--ink);
+  padding: 0.35rem;
+  cursor: pointer;
+}
+
+.sagely-header-search .wp-block-search__input {
+  border: 1px solid #d5cfc5;
+  padding: 0.4rem 0.75rem;
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
+   Hero Section & Tilted Offset Photo Frame
+   ========================================================================== */
+.sagely-hero {
+  padding: 3.75rem 1.5rem 4.25rem;
+}
+
+.sagely-hero__columns {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 3rem;
+}
+
+.sagely-hero__title {
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.sagely-hero__lead {
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  max-width: 34rem;
+}
+
+.sagely-hero__frame-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.sagely-hero__photo {
+  position: relative;
+  display: inline-block;
+  max-width: 400px;
+  width: 100%;
+  margin: 0;
+  transform: rotate(-2deg);
+  z-index: 1;
+}
+
+.sagely-hero__photo::before {
+  content: "";
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  background-color: var(--wp--preset--color--taupe-gold);
+  z-index: -1;
+}
+
+.sagely-hero__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 2px solid var(--wp--preset--color--ink);
+  background-color: var(--wp--preset--color--cream);
+}
+
+/* Hard-Shadow CTA Button Style (Registered Block Style + Class) */
+.is-style-sagely-hard-shadow .wp-block-button__link,
+.sagely-hard-shadow-btn .wp-block-button__link {
+  border: 1px solid var(--wp--preset--color--ink);
+  box-shadow: 0 3px 0 var(--wp--preset--color--ink), 2px 3px 0 var(--wp--preset--color--ink);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.is-style-sagely-hard-shadow .wp-block-button__link:hover,
+.sagely-hard-shadow-btn .wp-block-button__link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--wp--preset--color--ink), 3px 4px 0 var(--wp--preset--color--ink);
+}
+
+/* ==========================================================================
+   Where Would You Like to Start? Category Showcase
+   ========================================================================== */
+.sagely-categories {
+  padding: 3.75rem 1.5rem 2.75rem;
+}
+
+.sagely-categories__heading {
+  margin-bottom: 2.25rem;
+}
+
+.sagely-categories__grid {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 0.75rem;
+}
+
+.sagely-cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sagely-cat-card__image {
+  width: 100%;
+  margin: 0;
+}
+
+.sagely-cat-card__image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.sagely-overlap-btn {
+  position: relative;
+  z-index: 3;
+  margin-top: -1.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.sagely-overlap-btn .wp-block-button__link {
+  border: 1px solid #2b231d;
+  padding: 0.65rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.sagely-cat-card__label {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Newsletter Signup Banner
+   ========================================================================== */
+.sagely-newsletter {
+  padding: 2.75rem 1.5rem 3.5rem;
+}
+
+.sagely-newsletter__inner {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.sagely-newsletter__title {
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.sagely-newsletter__sub {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+.sagely-newsletter-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+  align-items: stretch;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.sagely-newsletter-form__input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d9d4cb;
+  border-radius: 4px;
+  padding: 0.8rem 1rem;
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 0.95rem;
+  color: var(--wp--preset--color--ink);
+  background-color: var(--wp--preset--color--white);
+}
+
+.sagely-newsletter-form__input::placeholder {
+  color: #6b6b6b;
+}
+
+.sagely-newsletter-form__submit {
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  background-color: var(--wp--preset--color--burgundy);
+  color: var(--wp--preset--color--white);
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sagely-newsletter-form__submit:hover {
+  background-color: var(--wp--preset--color--burgundy-dark);
+}
+
+.sagely-newsletter-form__status {
+  grid-column: 1 / -1;
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--wp--preset--color--burgundy);
+  min-height: 1.25rem;
+}
+
+/* ==========================================================================
+   "Posts You Would LOVE!!!" Banner & Framed Post Grid
+   ========================================================================== */
+.sagely-loved-section {
+  padding: 1.5rem 1.5rem 3.5rem;
+}
+
+.sagely-loved-banner {
+  max-width: 660px;
+  margin: 0 auto 2rem;
+  padding: 1.15rem 2rem;
+  text-align: center;
+}
+
+.sagely-loved-frame {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid var(--wp--preset--color--burgundy);
+  padding: 2rem;
+  background-color: var(--wp--preset--color--white);
+}
+
+/* ==========================================================================
+   Category Strip Header ("Latest Posts", "Outfit Ideas", etc.) + Bordered Box
+   ========================================================================== */
+.sagely-strip-header {
+  padding: 1.75rem 1.5rem;
+  background-color: var(--wp--preset--color--cream);
+}
+
+.sagely-strip-header__inner {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 1.5rem;
+}
+
+.sagely-strip-header__title {
+  line-height: 1.25;
+  margin: 0;
+  max-width: 10rem;
+}
+
+.sagely-see-all-btn .wp-block-button__link {
+  background-color: transparent !important;
+  color: var(--wp--preset--color--burgundy) !important;
+  border: 1px solid var(--wp--preset--color--burgundy);
+  border-radius: 0;
+  padding: 0.65rem 1.1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: left;
+  min-width: 4.5rem;
+}
+
+.sagely-see-all-btn .wp-block-button__link:hover {
+  background-color: var(--wp--preset--color--burgundy) !important;
+  color: var(--wp--preset--color--white) !important;
+}
+
+.sagely-feed-section {
+  padding: 2.25rem 1.5rem 3.25rem;
+}
+
+.sagely-feed-frame {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid var(--wp--preset--color--border-dark);
+  padding: 2rem;
+  background-color: var(--wp--preset--color--white);
+}
+
+/* Shared Cream Post Card inside Query Loops */
+.sagely-post-card {
+  background-color: var(--wp--preset--color--cream);
+  padding: 1.15rem 1.15rem 1.65rem;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.sagely-post-card .wp-block-post-featured-image {
+  margin-bottom: 1rem;
+}
+
+.sagely-post-card .wp-block-post-featured-image img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.sagely-post-card .wp-block-post-title {
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.sagely-post-card .wp-block-post-title a {
+  color: var(--wp--preset--color--burgundy);
+  text-decoration: none;
+}
+
+.sagely-post-card .wp-block-post-title a:hover {
+  text-decoration: underline;
+}
+
+.sagely-post-card .wp-block-post-date {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--wp--preset--color--muted);
+}
+
+/* ==========================================================================
+   Meet Denise Author Spotlight & Layered Polaroids
+   ========================================================================== */
+.sagely-author-section {
+  padding: 4rem 1.5rem 4.25rem;
+  background-color: var(--wp--preset--color--cream);
+}
+
+.sagely-author-columns {
+  max-width: 1020px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 3rem;
+}
+
+.sagely-polaroid-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.sagely-polaroid {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.sagely-polaroid--top {
+  background-color: var(--wp--preset--color--white);
+  padding: 12px 12px 30px;
+  transform: rotate(-3.5deg);
+  z-index: 1;
+}
+
+.sagely-polaroid--top::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 84px;
+  height: 22px;
+  background-color: rgba(235, 232, 185, 0.72);
+}
+
+.sagely-polaroid--bottom {
+  background-color: #161616;
+  padding: 12px 12px 14px;
+  margin-top: -32px;
+  transform: rotate(4.5deg);
+  z-index: 2;
+}
+
+.sagely-polaroid--bottom::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 38%;
+  transform: translateX(-50%) rotate(-10deg);
+  width: 86px;
+  height: 24px;
+  background-color: #9e8c6d;
+  opacity: 0.92;
+}
+
+.sagely-polaroid .wp-block-image {
+  margin: 0;
+}
+
+.sagely-polaroid .wp-block-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.sagely-polaroid-signature {
+  font-family: var(--wp--preset--font-family--caveat);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--wp--preset--color--white);
+  text-align: center;
+  margin: 0.55rem 0 0.15rem;
+}
+
+.sagely-author__eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.sagely-author__greeting {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.sagely-author__bio p {
+  margin-bottom: 1.1rem;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.sagely-footer {
+  background-color: var(--wp--preset--color--burgundy);
+  color: var(--wp--preset--color--white);
+  padding: 3.5rem 1.5rem 2.25rem;
+}
+
+.sagely-footer__columns {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  gap: 2.5rem;
+}
+
+.sagely-footer__mission {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-top: 1.1rem;
+}
+
+.sagely-footer__heading {
+  color: var(--wp--preset--color--white);
+  font-size: 1.15rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.sagely-footer__links {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.sagely-footer__links li {
+  margin-bottom: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.sagely-footer__links a {
+  color: var(--wp--preset--color--white);
+  text-decoration: none;
+}
+
+.sagely-footer__links a:hover {
+  text-decoration: underline;
+}
+
+.sagely-social-pills .wp-block-button__link {
+  background-color: var(--wp--preset--color--ink) !important;
+  color: var(--wp--preset--color--white) !important;
+  border-radius: 9999px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.sagely-social-pills .wp-block-button__link:hover {
+  background-color: #2b2b2b !important;
+}
+
+.sagely-footer__factcheck {
+  max-width: 780px;
+  margin: 2.5rem auto 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.sagely-footer__divider {
+  max-width: 1120px;
+  margin: 0 auto 1.5rem;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.sagely-footer__copyright {
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Inner Templates (Single, Archive, Search, Page, 404)
+   ========================================================================== */
+.sagely-inner-main {
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.sagely-single-article {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sagely-single-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--wp--preset--color--muted);
+  margin-bottom: 1.5rem;
+}
+
+.sagely-single-featured img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #ded8ce;
+}
+
+.sagely-pagination {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e6e0d6;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile Parity with Screenshots)
+   ========================================================================== */
+@media (max-width: 781px) {
+  .sagely-hero {
+    padding: 2.25rem 1.25rem 3rem;
+  }
+
+  /* Photo first on mobile hero */
+  .sagely-hero__columns {
+    flex-direction: column-reverse;
+    gap: 2rem;
+  }
+
+  .sagely-categories__grid {
+    gap: 2rem;
+  }
+
+  .sagely-newsletter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sagely-loved-frame,
+  .sagely-feed-frame {
+    padding: 1.25rem;
+  }
+
+  .sagely-author-columns {
+    gap: 2rem;
+  }
+
+  .sagely-author__eyebrow,
+  .sagely-author__greeting {
+    text-align: center;
+  }
+}
