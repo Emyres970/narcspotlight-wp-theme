@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 -m json.tool theme.json > /dev/null
 
-      - name: Package installable WordPress theme zip
+      - name: Stage installable WordPress theme folder
         run: |
           THEME_SLUG="sagely-chic"
           mkdir -p "build/${THEME_SLUG}"
@@ -47,12 +47,10 @@ jobs:
             --exclude "node_modules" \
             --exclude ".DS_Store" \
             --exclude "*.zip"
-          cd build
-          zip -r "../${THEME_SLUG}.zip" "${THEME_SLUG}"
 
       - name: Upload theme artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sagely-chic-theme
-          path: sagely-chic.zip
+          name: sagely-chic
+          path: build
           retention-days: 30
