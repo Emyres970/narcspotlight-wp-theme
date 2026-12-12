@@ -9,7 +9,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.0' );
+define( 'SAGELY_CHIC_VERSION', '1.0.2' );
+
+/**
+ * Returns a file-modification-based cache-busting version for theme assets.
+ *
+ * @param string $relative_path Path relative to the theme root.
+ * @return string
+ */
+function sagely_chic_asset_version( $relative_path ) {
+	$file_path = get_theme_file_path( $relative_path );
+	if ( file_exists( $file_path ) ) {
+		return (string) filemtime( $file_path );
+	}
+
+	return SAGELY_CHIC_VERSION;
+}
 
 /**
  * Sets up theme defaults and registers support for WordPress features.
@@ -48,14 +63,14 @@ function sagely_chic_enqueue_assets() {
 		'sagely-chic-style',
 		get_stylesheet_uri(),
 		array( 'sagely-chic-fonts' ),
-		SAGELY_CHIC_VERSION
+		sagely_chic_asset_version( 'style.css' )
 	);
 
 	wp_enqueue_script(
 		'sagely-chic-header',
 		get_theme_file_uri( 'assets/js/header.js' ),
 		array(),
-		SAGELY_CHIC_VERSION,
+		sagely_chic_asset_version( 'assets/js/header.js' ),
 		true
 	);
 
@@ -71,7 +86,7 @@ function sagely_chic_enqueue_assets() {
 		'sagely-chic-newsletter',
 		get_theme_file_uri( 'assets/js/newsletter.js' ),
 		array(),
-		SAGELY_CHIC_VERSION,
+		sagely_chic_asset_version( 'assets/js/newsletter.js' ),
 		true
 	);
 
@@ -84,7 +99,7 @@ function sagely_chic_enqueue_assets() {
 		)
 	);
 }
-add_action( 'wp_enqueue_scripts', 'sagely_chic_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'sagely_chic_enqueue_assets', 20 );
 
 /**
  * Enqueues Google Fonts inside the Site Editor / Block Editor iframe.

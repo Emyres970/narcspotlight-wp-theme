@@ -7,9 +7,12 @@
     );
   }
 
-  function createSvg(paths, viewBox, className) {
+  function createSvg(paths, viewBox, className, size) {
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    var dim = String(size || 20);
     svg.setAttribute('viewBox', viewBox || '0 0 24 24');
+    svg.setAttribute('width', dim);
+    svg.setAttribute('height', dim);
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     if (className) {
@@ -32,7 +35,8 @@
         { tag: 'line', attrs: { x1: '15.2', y1: '15.2', x2: '20.5', y2: '20.5', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round' } },
       ],
       '0 0 24 24',
-      'sagely-icon-search'
+      'sagely-icon-search',
+      19
     );
   }
 
@@ -44,7 +48,8 @@
         { tag: 'line', attrs: { x1: '3', y1: '17.5', x2: '21', y2: '17.5', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'square' } },
       ],
       '0 0 24 24',
-      'sagely-icon-menu'
+      'sagely-icon-menu',
+      20
     );
   }
 
@@ -55,7 +60,8 @@
         { tag: 'line', attrs: { x1: '19', y1: '5', x2: '5', y2: '19', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'square' } },
       ],
       '0 0 24 24',
-      'sagely-icon-close'
+      'sagely-icon-close',
+      20
     );
   }
 
@@ -65,8 +71,25 @@
         { tag: 'polyline', attrs: { points: '6 9 12 15 18 9', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } },
       ],
       '0 0 24 24',
-      'sagely-icon-chevron'
+      'sagely-icon-chevron',
+      17
     );
+  }
+
+  function getNavLabelText(el) {
+    var labelEl = el.querySelector('.wp-block-navigation-item__label');
+    return (labelEl ? labelEl.textContent : el.textContent).trim();
+  }
+
+  function stripInteractiveAttributes(el) {
+    if (!el || !el.attributes) {
+      return;
+    }
+    Array.prototype.slice.call(el.attributes).forEach(function (attr) {
+      if (attr.name.indexOf('data-wp-') === 0) {
+        el.removeAttribute(attr.name);
+      }
+    });
   }
 
   function buildMobileMenuList(sourceList) {
@@ -98,7 +121,7 @@
       var anchor = document.createElement('a');
       anchor.className = 'sagely-mobile-drawer__link';
       anchor.href = link.getAttribute('href') || '#';
-      anchor.textContent = link.textContent.trim();
+      anchor.textContent = getNavLabelText(link);
       row.appendChild(anchor);
 
       if (subList) {
@@ -124,7 +147,7 @@
           var childAnchor = document.createElement('a');
           childAnchor.className = 'sagely-mobile-drawer__sublink';
           childAnchor.href = subLink.getAttribute('href') || '#';
-          childAnchor.textContent = subLink.textContent.trim();
+          childAnchor.textContent = getNavLabelText(subLink);
           childItem.appendChild(childAnchor);
           childMenu.appendChild(childItem);
         });
@@ -175,13 +198,33 @@
       (searchForm && searchForm.getAttribute('action')) ||
       '/';
 
+    if (searchForm) {
+      stripInteractiveAttributes(searchForm);
+      var nativeSearchInput = searchForm.querySelector('.wp-block-search__input');
+      if (nativeSearchInput) {
+        stripInteractiveAttributes(nativeSearchInput);
+        nativeSearchInput.setAttribute('aria-hidden', 'true');
+        nativeSearchInput.tabIndex = -1;
+      }
+    }
+
     if (searchTrigger) {
+      stripInteractiveAttributes(searchTrigger);
       searchTrigger.innerHTML = '';
       searchTrigger.appendChild(createSearchIcon());
     }
 
     // Build mobile 3-line toggle button & slide-down dropdown card
     var sourceNavList = controls.querySelector('.wp-block-navigation__container');
+    var mobileMenuList = buildMobileMenuList(sourceNavList);
+
+    // Ensure WordPress native responsive navigation toggle (=) is completely suppressed
+    Array.prototype.slice.call(controls.querySelectorAll('.wp-block-navigation__responsive-container-open')).forEach(function (nativeBtn) {
+      nativeBtn.hidden = true;
+      nativeBtn.setAttribute('aria-hidden', 'true');
+      nativeBtn.style.display = 'none';
+    });
+
     var menuToggle = document.createElement('button');
     menuToggle.type = 'button';
     menuToggle.className = 'sagely-mobile-toggle';
@@ -198,7 +241,7 @@
     var drawerCard = document.createElement('nav');
     drawerCard.className = 'sagely-mobile-drawer__card';
     drawerCard.setAttribute('aria-label', 'Mobile menu');
-    drawerCard.appendChild(buildMobileMenuList(sourceNavList));
+    drawerCard.appendChild(mobileMenuList);
     drawer.appendChild(drawerCard);
     header.appendChild(drawer);
 
@@ -293,7 +336,11 @@
       document.documentElement.classList.add('sagely-search-open');
       requestAnimationFrame(function () {
         searchModal.classList.add('is-open');
-        modalInput.focus();
+        try {
+          modalInput.focus({ preventScroll: true });
+        } catch (err) {
+          modalInput.focus();
+        }
       });
     }
 
