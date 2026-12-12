@@ -342,12 +342,12 @@ function renderPreviewHtml() {
     <!-- Newsletter Signup Banner (patterns/newsletter-banner.php) -->
     <section class="sagely-newsletter has-white-background-color">
       <div class="sagely-newsletter__inner">
-        <h2 class="sagely-newsletter__title has-ink-color has-x-large-font-size">LET'S MAKE GETTING DRESSED EASY AGAIN!</h2>
-        <p class="sagely-newsletter__sub has-ink-color">✦ WEEKLY OUTFIT IDEAS WRITTEN FOR WOMEN OVER 50 ✦</p>
+        <h2 class="sagely-newsletter__title has-ink-color has-x-large-font-size">LET'S MAKE SENSE OF WHAT YOU'VE BEEN THROUGH.</h2>
+        <p class="sagely-newsletter__sub has-ink-color">✦ THOUGHTFUL INSIGHTS ON MANIPULATION, NARCISSISTIC RELATIONSHIPS AND THE JOURNEY BACK TO YOURSELF ✦</p>
         <form class="sagely-newsletter-form" onsubmit="event.preventDefault(); document.getElementById('preview-status').textContent='Preview mode — live form submits to /wp-json/sagely-chic/v1/subscribe in WordPress.';">
           <input class="sagely-newsletter-form__input" type="text" name="name" placeholder="Name" aria-label="Name" />
           <input class="sagely-newsletter-form__input" type="email" name="email" placeholder="Email" aria-label="Email" />
-          <button class="sagely-newsletter-form__submit" type="submit">Subscribe</button>
+          <button class="sagely-newsletter-form__submit" type="submit">Get the Newsletter</button>
           <p id="preview-status" class="sagely-newsletter-form__status"></p>
         </form>
       </div>
