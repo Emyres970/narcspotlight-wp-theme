@@ -8,8 +8,8 @@
  * @package Sagely_Chic
  */
 ?>
-<!-- wp:group {"align":"full","backgroundColor":"royal-blue","textColor":"white","className":"sagely-hero","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull sagely-hero has-white-color has-royal-blue-background-color has-text-color has-background">
+<!-- wp:group {"align":"full","backgroundColor":"charcoal-black","textColor":"white","className":"sagely-hero","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull sagely-hero has-white-color has-charcoal-black-background-color has-text-color has-background">
 	<!-- wp:columns {"verticalAlignment":"center","className":"sagely-hero__columns"} -->
 	<div class="wp-block-columns are-vertically-aligned-center sagely-hero__columns">
 		<!-- wp:column {"verticalAlignment":"center"} -->

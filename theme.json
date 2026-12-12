@@ -13,6 +13,11 @@
       "defaultGradients": false,
       "palette": [
         {
+          "slug": "charcoal-black",
+          "color": "#161616",
+          "name": "Charcoal Black"
+        },
+        {
           "slug": "royal-blue",
           "color": "#1D4ED8",
           "name": "Royal Blue"
