@@ -424,6 +424,11 @@ html.sagely-search-open body {
   padding: 3.75rem 1.5rem 4.25rem;
 }
 
+.sagely-hero.has-royal-blue-background-color {
+  background-color: var(--wp--preset--color--royal-blue, #1D4ED8);
+  color: var(--wp--preset--color--white, #FFFFFF);
+}
+
 .sagely-hero__columns {
   max-width: 1120px;
   margin-left: auto;

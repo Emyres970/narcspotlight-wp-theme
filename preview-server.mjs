@@ -180,6 +180,7 @@ function renderPreviewHtml() {
       line-height: 1.2;
       margin-top: 0;
     }
+    .has-royal-blue-background-color { background-color: var(--wp--preset--color--royal-blue); }
     .has-burgundy-background-color { background-color: var(--wp--preset--color--burgundy); }
     .has-taupe-gold-background-color { background-color: var(--wp--preset--color--taupe-gold); }
     .has-cream-background-color { background-color: var(--wp--preset--color--cream); }
@@ -295,11 +296,11 @@ function renderPreviewHtml() {
 
   <main>
     <!-- Hero (patterns/hero.php) -->
-    <section class="sagely-hero has-burgundy-background-color has-white-color">
+    <section class="sagely-hero has-royal-blue-background-color has-white-color">
       <div class="sagely-hero__columns preview-hero-grid">
         <div>
-          <h1 class="sagely-hero__title has-white-color has-hero-font-size">This Is Your<br>Finest Era.<br>Dress Accordingly.</h1>
-          <p class="sagely-hero__lead has-white-color has-medium-font-size">Get expert fashion inspiration made for women over 50, so you can feel confident, look polished, and dress like the woman you've become.</p>
+          <h1 class="sagely-hero__title has-white-color has-hero-font-size">See the Patterns.<br>Trust Yourself Again.</h1>
+          <p class="sagely-hero__lead has-white-color has-medium-font-size">Understand the patterns behind narcissistic relationships, recognise the tactics that keep you confused, and find your way back to trusting yourself. Through personal stories, practical guides and honest insights, Narc Spotlight helps you make sense of what you've experienced.</p>
           <div class="wp-block-button is-style-sagely-hard-shadow">
             <a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#where-to-start">Find Your Look</a>
           </div>

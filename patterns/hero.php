@@ -8,18 +8,18 @@
  * @package Sagely_Chic
  */
 ?>
-<!-- wp:group {"align":"full","backgroundColor":"burgundy","textColor":"white","className":"sagely-hero","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull sagely-hero has-white-color has-burgundy-background-color has-text-color has-background">
+<!-- wp:group {"align":"full","backgroundColor":"royal-blue","textColor":"white","className":"sagely-hero","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull sagely-hero has-white-color has-royal-blue-background-color has-text-color has-background">
 	<!-- wp:columns {"verticalAlignment":"center","className":"sagely-hero__columns"} -->
 	<div class="wp-block-columns are-vertically-aligned-center sagely-hero__columns">
 		<!-- wp:column {"verticalAlignment":"center"} -->
 		<div class="wp-block-column is-vertically-aligned-center">
 			<!-- wp:heading {"level":1,"textColor":"white","fontSize":"hero","className":"sagely-hero__title"} -->
-			<h1 class="wp-block-heading sagely-hero__title has-white-color has-text-color has-hero-font-size"><?php echo wp_kses_post( __( 'This Is Your<br>Finest Era.<br>Dress Accordingly.', 'sagely-chic' ) ); ?></h1>
+			<h1 class="wp-block-heading sagely-hero__title has-white-color has-text-color has-hero-font-size"><?php echo wp_kses_post( __( 'See the Patterns.<br>Trust Yourself Again.', 'sagely-chic' ) ); ?></h1>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph {"textColor":"white","fontSize":"medium","className":"sagely-hero__lead"} -->
-			<p class="sagely-hero__lead has-white-color has-text-color has-medium-font-size"><?php esc_html_e( "Get expert fashion inspiration made for women over 50, so you can feel confident, look polished, and dress like the woman you've become.", 'sagely-chic' ); ?></p>
+			<p class="sagely-hero__lead has-white-color has-text-color has-medium-font-size"><?php esc_html_e( "Understand the patterns behind narcissistic relationships, recognise the tactics that keep you confused, and find your way back to trusting yourself. Through personal stories, practical guides and honest insights, Narc Spotlight helps you make sense of what you've experienced.", 'sagely-chic' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons -->
