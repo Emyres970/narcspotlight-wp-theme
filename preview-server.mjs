@@ -311,7 +311,7 @@ function renderPreviewHtml() {
         </div>
         <div class="sagely-hero__frame-wrap">
           <figure class="sagely-hero__photo">
-            <img src="/assets/images/hero-closet.svg" alt="Woman organizing a curated neutral wardrobe" />
+            <img src="/assets/images/hero-narc-spotlight.jpg" alt="Reflective woman sitting beside a sunlit window" />
           </figure>
         </div>
       </div>
@@ -322,19 +322,19 @@ function renderPreviewHtml() {
       <h2 class="sagely-categories__heading has-text-align-center has-ink-color has-x-large-font-size">Where Would You Like to Start?</h2>
       <div class="sagely-categories__grid preview-cat-grid">
         <div class="sagely-cat-card">
-          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-outfits.svg" alt="Healing &amp; Recovery collection" /></figure>
+          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-healing-recovery.jpg" alt="Healing &amp; Recovery collection" /></figure>
           <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/healing-and-recovery/">Show Me More</a></div>
           <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Healing &amp; Recovery</h3>
         </div>
         <div class="sagely-cat-card">
-          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-style-guides.svg" alt="Style Guides collection" /></figure>
-          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#style-guides-feed">Show Me More</a></div>
-          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Style Guides</h3>
+          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-narc-tactic-exposed.jpeg" alt="Narc Tactic Exposed collection" /></figure>
+          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/narc-tactic-exposed/">Show Me More</a></div>
+          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Narc Tactic Exposed</h3>
         </div>
         <div class="sagely-cat-card">
-          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-trends.svg" alt="New Trends collection" /></figure>
-          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#trends-feed">Show Me More</a></div>
-          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">New Trends</h3>
+          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-surviving-toxic-cycle.jpeg" alt="Surviving The Toxic Cycle collection" /></figure>
+          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/surviving-the-toxic-cycle/">Show Me More</a></div>
+          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Surviving The Toxic Cycle</h3>
         </div>
       </div>
     </section>

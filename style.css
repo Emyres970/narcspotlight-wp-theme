@@ -610,8 +610,8 @@ html.sagely-search-open body {
   width: 100%;
   border: 0;
   border-radius: 4px;
-  background-color: var(--wp--preset--color--burgundy);
-  color: var(--wp--preset--color--white);
+  background-color: var(--wp--preset--color--army-green, #3B4D3A);
+  color: var(--wp--preset--color--white, #FFFFFF);
   font-family: var(--wp--preset--font-family--montserrat);
   font-weight: 700;
   font-size: 0.95rem;
@@ -621,7 +621,7 @@ html.sagely-search-open body {
 }
 
 .sagely-newsletter-form__submit:hover {
-  background-color: var(--wp--preset--color--burgundy-dark);
+  background-color: #2D3C2C;
 }
 
 .sagely-newsletter-form__status {
@@ -629,7 +629,7 @@ html.sagely-search-open body {
   margin: 0.4rem 0 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--wp--preset--color--burgundy);
+  color: var(--wp--preset--color--army-green, #3B4D3A);
   min-height: 1.25rem;
 }
 

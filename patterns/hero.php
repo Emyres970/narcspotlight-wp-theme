@@ -35,7 +35,7 @@
 		<!-- wp:column {"verticalAlignment":"center","className":"sagely-hero__frame-wrap"} -->
 		<div class="wp-block-column is-vertically-aligned-center sagely-hero__frame-wrap">
 			<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"sagely-hero__photo"} -->
-			<figure class="wp-block-image size-full sagely-hero__photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/hero-closet.svg' ) ); ?>" alt="<?php esc_attr_e( 'Woman organizing a curated neutral wardrobe', 'sagely-chic' ); ?>"/></figure>
+			<figure class="wp-block-image size-full sagely-hero__photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/hero-narc-spotlight.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Reflective woman sitting beside a sunlit window', 'sagely-chic' ); ?>"/></figure>
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:column -->
