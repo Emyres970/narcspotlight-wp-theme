@@ -275,18 +275,12 @@ function renderPreviewHtml() {
       <div class="sagely-header__controls preview-flex">
         <nav class="wp-block-navigation" aria-label="Primary">
           <ul class="wp-block-navigation__container">
-            <li><a class="wp-block-navigation-item__content" href="#outfits-feed">Outfit Ideas</a></li>
-            <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Style Guides</a></li>
-            <li><a class="wp-block-navigation-item__content" href="#trends-feed">Trends</a></li>
-            <li class="has-child">
-              <a class="wp-block-navigation-item__content" href="#">Style &amp; Fit Tools</a>
-              <ul class="wp-block-navigation__submenu-container">
-                <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Capsule Checklist</a></li>
-                <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Fit &amp; Proportion Guide</a></li>
-              </ul>
-            </li>
+            <li><a class="wp-block-navigation-item__content" href="https://dev.narcspotlight.xyz/category/healing-and-recovery/">Healing and recovery</a></li>
+            <li><a class="wp-block-navigation-item__content" href="https://dev.narcspotlight.xyz/category/narc-tactic-exposed/">Narc tactic exposed</a></li>
+            <li><a class="wp-block-navigation-item__content" href="https://dev.narcspotlight.xyz/category/spotting-the-narcissist/">Spotting the Narcissist</a></li>
+            <li><a class="wp-block-navigation-item__content" href="https://dev.narcspotlight.xyz/category/surviving-the-toxic-cycle/">Surviving the Toxic Cycle</a></li>
             <li><a class="wp-block-navigation-item__content" href="#about-author">About Us</a></li>
-            <li><a class="wp-block-navigation-item__content" href="#footer">Contact Us</a></li>
+            <li><a class="wp-block-navigation-item__content" href="https://dev.narcspotlight.xyz/contact-narc-spotlight/">Contact Us</a></li>
           </ul>
         </nav>
         <form role="search" method="get" action="/" class="wp-block-search__button-only wp-block-search__icon-button sagely-header-search wp-block-search">
