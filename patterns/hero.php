@@ -25,7 +25,7 @@
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
 				<!-- wp:button {"backgroundColor":"taupe-gold","textColor":"ink","className":"is-style-sagely-hard-shadow"} -->
-				<div class="wp-block-button is-style-sagely-hard-shadow"><a class="wp-block-button__link has-ink-color has-taupe-gold-background-color has-text-color has-background wp-element-button" href="#where-to-start"><?php esc_html_e( 'Find Your Look', 'sagely-chic' ); ?></a></div>
+				<div class="wp-block-button is-style-sagely-hard-shadow"><a class="wp-block-button__link has-ink-color has-taupe-gold-background-color has-text-color has-background wp-element-button" href="/blog/"><?php esc_html_e( 'Explore Narc Spotlight', 'sagely-chic' ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

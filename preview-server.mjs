@@ -306,7 +306,7 @@ function renderPreviewHtml() {
           <h1 class="sagely-hero__title has-white-color has-hero-font-size">See the Patterns.<br>Trust Yourself Again.</h1>
           <p class="sagely-hero__lead has-white-color has-medium-font-size">Understand the patterns behind narcissistic relationships, recognise the tactics that keep you confused, and find your way back to trusting yourself. Through personal stories, practical guides and honest insights, Narc Spotlight helps you make sense of what you've experienced.</p>
           <div class="wp-block-button is-style-sagely-hard-shadow">
-            <a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#where-to-start">Find Your Look</a>
+            <a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="/blog/">Explore Narc Spotlight</a>
           </div>
         </div>
         <div class="sagely-hero__frame-wrap">
@@ -322,9 +322,9 @@ function renderPreviewHtml() {
       <h2 class="sagely-categories__heading has-text-align-center has-ink-color has-x-large-font-size">Where Would You Like to Start?</h2>
       <div class="sagely-categories__grid preview-cat-grid">
         <div class="sagely-cat-card">
-          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-outfits.svg" alt="Outfit Ideas collection" /></figure>
-          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#outfits-feed">Show Me More</a></div>
-          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Outfit Ideas</h3>
+          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-outfits.svg" alt="Healing &amp; Recovery collection" /></figure>
+          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/healing-and-recovery/">Show Me More</a></div>
+          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Healing &amp; Recovery</h3>
         </div>
         <div class="sagely-cat-card">
           <figure class="sagely-cat-card__image"><img src="/assets/images/cat-style-guides.svg" alt="Style Guides collection" /></figure>
