@@ -150,6 +150,7 @@ function renderPreviewHtml() {
   <link rel="stylesheet" href="/style.css" />
   <style>
     :root {
+      --wp--preset--color--army-green: #3B4D3A;
       --wp--preset--color--charcoal-black: #161616;
       --wp--preset--color--royal-blue: #1D4ED8;
       --wp--preset--color--burgundy: #732A37;
@@ -181,6 +182,7 @@ function renderPreviewHtml() {
       line-height: 1.2;
       margin-top: 0;
     }
+    .has-army-green-background-color { background-color: var(--wp--preset--color--army-green); }
     .has-charcoal-black-background-color { background-color: var(--wp--preset--color--charcoal-black); }
     .has-royal-blue-background-color { background-color: var(--wp--preset--color--royal-blue); }
     .has-burgundy-background-color { background-color: var(--wp--preset--color--burgundy); }
@@ -298,7 +300,7 @@ function renderPreviewHtml() {
 
   <main>
     <!-- Hero (patterns/hero.php) -->
-    <section class="sagely-hero has-charcoal-black-background-color has-white-color">
+    <section class="sagely-hero has-army-green-background-color has-white-color">
       <div class="sagely-hero__columns preview-hero-grid">
         <div>
           <h1 class="sagely-hero__title has-white-color has-hero-font-size">See the Patterns.<br>Trust Yourself Again.</h1>

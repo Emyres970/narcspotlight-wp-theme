@@ -78,7 +78,7 @@ body {
 
 .sagely-logo__badge {
   display: inline-block;
-  background-color: var(--wp--preset--color--charcoal-black, #161616);
+  background-color: var(--wp--preset--color--army-green, #3B4D3A);
   color: var(--wp--preset--color--white, #FFFFFF);
   padding: 0.22rem 0.42rem;
   font-weight: 500;
@@ -424,8 +424,8 @@ html.sagely-search-open body {
   padding: 3.75rem 1.5rem 4.25rem;
 }
 
-.sagely-hero.has-charcoal-black-background-color {
-  background-color: var(--wp--preset--color--charcoal-black, #161616);
+.sagely-hero.has-army-green-background-color {
+  background-color: var(--wp--preset--color--army-green, #3B4D3A);
   color: var(--wp--preset--color--white, #FFFFFF);
 }
 
