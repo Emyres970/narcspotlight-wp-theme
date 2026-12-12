@@ -54,6 +54,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  margin: 0;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -77,7 +78,7 @@ body {
 
 .sagely-logo__badge {
   display: inline-block;
-  background-color: var(--wp--preset--color--burgundy);
+  background-color: var(--wp--preset--color--royal-blue, #1D4ED8);
   color: var(--wp--preset--color--white);
   padding: 0.22rem 0.42rem;
   font-weight: 500;
@@ -98,6 +99,24 @@ body {
 .sagely-header__controls {
   gap: 0.75rem;
   flex-wrap: nowrap;
+  align-items: center;
+}
+
+.sagely-header-search {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+}
+
+.sagely-header-search .wp-block-search__inside-wrapper {
+  border: 0;
+  padding: 0;
+  width: auto !important;
+  background: transparent;
+}
+
+.sagely-header--js-ready .sagely-header-search .wp-block-search__input {
+  display: none !important;
 }
 
 .sagely-header-search .wp-block-search__button {
@@ -106,6 +125,18 @@ body {
   color: var(--wp--preset--color--ink);
   padding: 0.35rem;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 44px;
+  margin: 0;
+}
+
+.sagely-header-search .wp-block-search__button svg {
+  width: 19px;
+  height: 19px;
+  display: block;
 }
 
 .sagely-header-search .wp-block-search__input {
@@ -113,6 +144,218 @@ body {
   padding: 0.4rem 0.75rem;
   font-family: var(--wp--preset--font-family--montserrat);
   font-size: 0.875rem;
+}
+
+/* Mobile 3-line Hamburger Button & Dropdown Card */
+.sagely-mobile-toggle {
+  display: none;
+  position: relative;
+  width: 46px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  background-color: #fafafa;
+  color: var(--wp--preset--color--ink);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease;
+}
+
+.sagely-mobile-toggle:hover,
+.sagely-mobile-toggle:focus-visible {
+  background-color: #f3f2ef;
+}
+
+.sagely-mobile-toggle svg {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+
+.sagely-mobile-toggle .sagely-icon-menu {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.sagely-mobile-toggle .sagely-icon-close {
+  opacity: 0;
+  transform: scale(0.75) rotate(-45deg);
+}
+
+.sagely-header.is-menu-open .sagely-mobile-toggle .sagely-icon-menu {
+  opacity: 0;
+  transform: scale(0.75) rotate(45deg);
+}
+
+.sagely-header.is-menu-open .sagely-mobile-toggle .sagely-icon-close {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.sagely-mobile-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--wp--preset--color--white);
+  padding: 0.95rem 1.5rem 1.65rem;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  z-index: 49;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.sagely-header.is-menu-open .sagely-mobile-drawer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sagely-mobile-drawer__card {
+  background-color: #fafafa;
+  padding: 0.55rem 0;
+}
+
+.sagely-mobile-drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sagely-mobile-drawer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sagely-mobile-drawer__link {
+  flex: 1;
+  display: block;
+  padding: 1rem 1.4rem;
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--wp--preset--color--ink);
+  text-decoration: none;
+}
+
+.sagely-mobile-drawer__subtoggle {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--wp--preset--color--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sagely-mobile-drawer__subtoggle svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 0.2s ease;
+}
+
+.sagely-mobile-drawer__item.is-sub-open .sagely-mobile-drawer__subtoggle svg {
+  transform: rotate(180deg);
+}
+
+.sagely-mobile-drawer__sublist {
+  list-style: none;
+  margin: 0 0 0.45rem;
+  padding: 0;
+}
+
+.sagely-mobile-drawer__sublink {
+  display: block;
+  padding: 0.65rem 1.4rem 0.65rem 2.25rem;
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--wp--preset--color--muted);
+  text-decoration: none;
+}
+
+/* Blurred-Backdrop Search Overlay Modal */
+.sagely-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(17, 17, 17, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 27vh 1rem 1rem;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.sagely-search-modal[hidden] {
+  display: none;
+}
+
+.sagely-search-modal.is-open {
+  opacity: 1;
+}
+
+.sagely-search-modal__bar {
+  width: 100%;
+  max-width: 560px;
+  height: 54px;
+  background-color: var(--wp--preset--color--white);
+  display: flex;
+  align-items: center;
+  padding: 0 0.45rem 0 1.15rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  transform: translateY(-12px) scale(0.98);
+  transition: transform 0.22s ease;
+}
+
+.sagely-search-modal.is-open .sagely-search-modal__bar {
+  transform: translateY(0) scale(1);
+}
+
+.sagely-search-modal__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 1rem;
+  color: var(--wp--preset--color--ink);
+}
+
+.sagely-search-modal__input::placeholder {
+  color: #666666;
+}
+
+.sagely-search-modal__submit {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--wp--preset--color--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sagely-search-modal__submit svg {
+  width: 19px;
+  height: 19px;
+  display: block;
 }
 
 /* ==========================================================================
@@ -699,5 +942,30 @@ body {
   .sagely-author__eyebrow,
   .sagely-author__greeting {
     text-align: center;
+  }
+
+  .sagely-header {
+    padding: 0.35rem 1rem;
+  }
+
+  .sagely-header__inner {
+    gap: 0.5rem;
+  }
+
+  .sagely-header__controls {
+    gap: 0.35rem;
+  }
+
+  .sagely-header--js-ready .sagely-header__controls .wp-block-navigation {
+    display: none !important;
+  }
+
+  .sagely-header-search {
+    order: 1;
+  }
+
+  .sagely-mobile-toggle {
+    display: inline-flex;
+    order: 2;
   }
 }

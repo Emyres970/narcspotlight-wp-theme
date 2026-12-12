@@ -13,6 +13,11 @@
       "defaultGradients": false,
       "palette": [
         {
+          "slug": "royal-blue",
+          "color": "#1D4ED8",
+          "name": "Royal Blue"
+        },
+        {
           "slug": "burgundy",
           "color": "#732A37",
           "name": "Burgundy Primary"

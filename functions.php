@@ -52,6 +52,22 @@ function sagely_chic_enqueue_assets() {
 	);
 
 	wp_enqueue_script(
+		'sagely-chic-header',
+		get_theme_file_uri( 'assets/js/header.js' ),
+		array(),
+		SAGELY_CHIC_VERSION,
+		true
+	);
+
+	wp_localize_script(
+		'sagely-chic-header',
+		'sagelyChicHeader',
+		array(
+			'homeUrl' => esc_url( home_url( '/' ) ),
+		)
+	);
+
+	wp_enqueue_script(
 		'sagely-chic-newsletter',
 		get_theme_file_uri( 'assets/js/newsletter.js' ),
 		array(),

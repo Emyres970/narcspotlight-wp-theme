@@ -1,0 +1,11 @@
+{
+  "name": "sagely-chic-wp-theme-preview",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node preview-server.mjs",
+    "build": "node -e \"import('node:fs').then(fs => { JSON.parse(fs.readFileSync('theme.json', 'utf8')); console.log('WordPress theme.json validated'); })\"",
+    "lint": "node --check preview-server.mjs && node --check assets/js/header.js && node --check assets/js/newsletter.js"
+  }
+}

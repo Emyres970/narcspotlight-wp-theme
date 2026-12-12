@@ -1,0 +1,562 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PORT = 3000;
+const HOST = '0.0.0.0';
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.json': 'application/json; charset=utf-8',
+  '.zip': 'application/zip',
+};
+
+function renderPostCard(item) {
+  return `
+    <article class="sagely-post-card has-cream-background-color has-background">
+      <figure class="wp-block-post-featured-image" style="margin:0 0 1rem;"><a href="#preview"><img src="${item.img}" alt="${item.title}" style="aspect-ratio:16/10;display:block;width:100%;object-fit:cover;" /></a></figure>
+      <h3 class="wp-block-post-title has-burgundy-color has-text-color has-medium-font-size"><a href="#preview">${item.title}</a></h3>
+      <time class="wp-block-post-date has-muted-color has-text-color has-small-font-size">${item.date}</time>
+    </article>`;
+}
+
+function renderPreviewHtml() {
+  const lovedPosts = [
+    {
+      title: 'The Best Style Icons Over 50 to Follow for Daily Outfit Inspiration',
+      date: 'September 2, 2026',
+      img: '/assets/images/cat-outfits.svg',
+    },
+    {
+      title: 'How to Wear 80s Style Over 50 Without Looking Like a Halloween Costume',
+      date: 'September 1, 2026',
+      img: '/assets/images/cat-trends.svg',
+    },
+    {
+      title: '18 Adorably Cute Outfits for Women Over 50 That Prove Age Is Just a Number',
+      date: 'July 7, 2026',
+      img: '/assets/images/cat-style-guides.svg',
+    },
+    {
+      title: 'How to Wear Wide Leg Pants Over 50 Without Looking Overwhelming',
+      date: 'July 6, 2026',
+      img: '/assets/images/hero-closet.svg',
+    },
+  ];
+
+  const latestPosts = [
+    {
+      title: 'Free Printable Chair Yoga Routine for Seniors: 8 Gentle Poses',
+      date: 'December 10, 2026',
+      img: '/assets/images/cat-style-guides.svg',
+    },
+    {
+      title: '14 Spring Fashion Trends Women Over 50 Can Actually Wear',
+      date: 'December 10, 2026',
+      img: '/assets/images/cat-trends.svg',
+    },
+    {
+      title: "14 Red Valentine's Day Outfits for Women Over 50",
+      date: 'December 10, 2026',
+      img: '/assets/images/cat-outfits.svg',
+    },
+    {
+      title: 'How to Blend Gray Hair Over 50 Instead of Covering It',
+      date: 'December 9, 2026',
+      img: '/assets/images/author-portrait.svg',
+    },
+    {
+      title: '12 Mother of the Groom Hairstyles Over 50 for Every Hair Length',
+      date: 'December 9, 2026',
+      img: '/assets/images/author-closet.svg',
+    },
+    {
+      title: '14 Long Hair Ideas for Women Over 50 That Look Polished',
+      date: 'December 9, 2026',
+      img: '/assets/images/hero-closet.svg',
+    },
+  ];
+
+  const outfitPosts = [
+    {
+      title: "14 Red Valentine's Day Outfits for Women Over 50",
+      date: 'December 10, 2026',
+      img: '/assets/images/cat-outfits.svg',
+    },
+    {
+      title: '10 Effortless Linen Outfits for Women Over 50',
+      date: 'September 16, 2026',
+      img: '/assets/images/cat-style-guides.svg',
+    },
+    {
+      title: 'Trending Outfits for Women Over 50 Right Now',
+      date: 'September 3, 2026',
+      img: '/assets/images/cat-trends.svg',
+    },
+  ];
+
+  const styleGuidePosts = [
+    {
+      title: 'Capsule Wardrobe Essentials for Women Over 50',
+      date: 'September 12, 2026',
+      img: '/assets/images/cat-style-guides.svg',
+    },
+    {
+      title: 'How to Dress for Your Proportions Without Following Rigid Rules',
+      date: 'September 4, 2026',
+      img: '/assets/images/hero-closet.svg',
+    },
+    {
+      title: 'Neutral Color Palettes That Always Look Put Together',
+      date: 'August 28, 2026',
+      img: '/assets/images/cat-outfits.svg',
+    },
+  ];
+
+  const trendPosts = [
+    {
+      title: '14 Spring Fashion Trends Women Over 50 Can Actually Wear',
+      date: 'December 10, 2026',
+      img: '/assets/images/cat-trends.svg',
+    },
+    {
+      title: 'The Relaxed Blazer Silhouette Worth Trying This Season',
+      date: 'November 14, 2026',
+      img: '/assets/images/cat-outfits.svg',
+    },
+    {
+      title: 'Elevated Everyday Accessories That Instantly Finish a Look',
+      date: 'October 22, 2026',
+      img: '/assets/images/cat-style-guides.svg',
+    },
+  ];
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sagely Chic — Live GitHub Theme Baseline Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    :root {
+      --wp--preset--color--royal-blue: #1D4ED8;
+      --wp--preset--color--burgundy: #732A37;
+      --wp--preset--color--burgundy-dark: #591F29;
+      --wp--preset--color--taupe-gold: #BEA680;
+      --wp--preset--color--cream: #F3F0EA;
+      --wp--preset--color--white: #FFFFFF;
+      --wp--preset--color--ink: #111111;
+      --wp--preset--color--muted: #555555;
+      --wp--preset--color--border-dark: #222222;
+      --wp--preset--font-family--montserrat: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --wp--preset--font-family--caveat: 'Caveat', cursive;
+      --wp--preset--font-size--hero: clamp(2.1rem, 3.8vw, 2.95rem);
+      --wp--preset--font-size--xx-large: clamp(1.65rem, 2.5vw, 2.25rem);
+      --wp--preset--font-size--x-large: clamp(1.3rem, 2vw, 1.65rem);
+      --wp--preset--font-size--large: clamp(1.1rem, 1.4vw, 1.3rem);
+      --wp--preset--font-size--medium: 1rem;
+      --wp--preset--font-size--small: 0.875rem;
+    }
+    body {
+      font-family: var(--wp--preset--font-family--montserrat);
+      color: var(--wp--preset--color--ink);
+      background: var(--wp--preset--color--white);
+      line-height: 1.65;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--wp--preset--font-family--montserrat);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-top: 0;
+    }
+    .has-burgundy-background-color { background-color: var(--wp--preset--color--burgundy); }
+    .has-taupe-gold-background-color { background-color: var(--wp--preset--color--taupe-gold); }
+    .has-cream-background-color { background-color: var(--wp--preset--color--cream); }
+    .has-white-background-color { background-color: var(--wp--preset--color--white); }
+    .has-white-color { color: var(--wp--preset--color--white); }
+    .has-ink-color { color: var(--wp--preset--color--ink); }
+    .has-burgundy-color { color: var(--wp--preset--color--burgundy); }
+    .has-muted-color { color: var(--wp--preset--color--muted); }
+    .has-hero-font-size { font-size: var(--wp--preset--font-size--hero); }
+    .has-x-large-font-size { font-size: var(--wp--preset--font-size--x-large); }
+    .has-large-font-size { font-size: var(--wp--preset--font-size--large); }
+    .has-medium-font-size { font-size: var(--wp--preset--font-size--medium); }
+    .has-small-font-size { font-size: var(--wp--preset--font-size--small); }
+    .has-text-align-center { text-align: center; }
+    .wp-element-button {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.75rem 2rem;
+      font-family: var(--wp--preset--font-family--montserrat);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .preview-toolbar {
+      background: #141E29;
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+    .preview-toolbar__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .preview-toolbar__btn {
+      display: inline-flex;
+      align-items: center;
+      background: #F3EFE7;
+      color: #161616;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.4rem 0.8rem;
+      border-radius: 3px;
+      font-size: 0.78rem;
+    }
+    .preview-toolbar__btn--secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .preview-flex { display: flex; align-items: center; justify-content: space-between; }
+    .wp-block-navigation__container { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; font-weight: 600; align-items: center; }
+    .wp-block-navigation__container li { position: relative; }
+    .wp-block-navigation__container a { color: #111; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+    .wp-block-navigation__submenu-container { display: none; position: absolute; top: 100%; left: 0; min-width: 210px; background: #fff; border: 1px solid #ece8e1; list-style: none; margin: 0; padding: 0.5rem 0; box-shadow: 0 8px 20px rgba(0,0,0,0.08); z-index: 60; }
+    .wp-block-navigation__container li.has-child:hover > .wp-block-navigation__submenu-container { display: block; }
+    .wp-block-navigation__submenu-container a { display: block; padding: 0.5rem 1rem; font-weight: 500; font-size: 0.85rem; }
+    .preview-hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .preview-cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .preview-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+    .preview-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .preview-author-grid { display: grid; grid-template-columns: 42% 58%; align-items: center; }
+    .preview-footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
+    @media (max-width: 960px) {
+      .preview-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .preview-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 781px) {
+      .preview-hero-grid,
+      .preview-cat-grid,
+      .preview-grid-4,
+      .preview-grid-3,
+      .preview-author-grid,
+      .preview-footer-grid { grid-template-columns: 1fr; }
+      .preview-hero-grid { display: flex; flex-direction: column-reverse; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-toolbar">
+    <span><strong>Narc Spotlight</strong> — Header &amp; Search Preview (Ready to sync to GitHub)</span>
+    <div class="preview-toolbar__actions">
+      <a class="preview-toolbar__btn js-zip-download" href="/sagely-chic-repo.zip" download="sagely-chic-repo.zip">Download Repo Zip (.zip)</a>
+      <a class="preview-toolbar__btn preview-toolbar__btn--secondary js-zip-download" href="/sagely-chic.zip" download="sagely-chic.zip">Download WP Theme Zip (.zip)</a>
+    </div>
+  </div>
+
+  <!-- Header (parts/header.html) -->
+  <header class="sagely-header">
+    <div class="sagely-header__inner preview-flex">
+      <p class="sagely-logo" style="margin:0"><a class="sagely-logo__link" href="/"><span class="sagely-logo__first">NARC</span><span class="sagely-logo__badge">SPOTLIGHT</span></a></p>
+      <div class="sagely-header__controls preview-flex">
+        <nav class="wp-block-navigation" aria-label="Primary">
+          <ul class="wp-block-navigation__container">
+            <li><a class="wp-block-navigation-item__content" href="#outfits-feed">Outfit Ideas</a></li>
+            <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Style Guides</a></li>
+            <li><a class="wp-block-navigation-item__content" href="#trends-feed">Trends</a></li>
+            <li class="has-child">
+              <a class="wp-block-navigation-item__content" href="#">Style &amp; Fit Tools</a>
+              <ul class="wp-block-navigation__submenu-container">
+                <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Capsule Checklist</a></li>
+                <li><a class="wp-block-navigation-item__content" href="#style-guides-feed">Fit &amp; Proportion Guide</a></li>
+              </ul>
+            </li>
+            <li><a class="wp-block-navigation-item__content" href="#about-author">About Us</a></li>
+            <li><a class="wp-block-navigation-item__content" href="#footer">Contact Us</a></li>
+          </ul>
+        </nav>
+        <form role="search" method="get" action="/" class="wp-block-search__button-only wp-block-search__icon-button sagely-header-search wp-block-search">
+          <div class="wp-block-search__inside-wrapper">
+            <input class="wp-block-search__input" type="search" name="s" value="" placeholder="" aria-label="Search" />
+            <button aria-label="Search" class="wp-block-search__button" type="button"></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero (patterns/hero.php) -->
+    <section class="sagely-hero has-burgundy-background-color has-white-color">
+      <div class="sagely-hero__columns preview-hero-grid">
+        <div>
+          <h1 class="sagely-hero__title has-white-color has-hero-font-size">This Is Your<br>Finest Era.<br>Dress Accordingly.</h1>
+          <p class="sagely-hero__lead has-white-color has-medium-font-size">Get expert fashion inspiration made for women over 50, so you can feel confident, look polished, and dress like the woman you've become.</p>
+          <div class="wp-block-button is-style-sagely-hard-shadow">
+            <a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#where-to-start">Find Your Look</a>
+          </div>
+        </div>
+        <div class="sagely-hero__frame-wrap">
+          <figure class="sagely-hero__photo">
+            <img src="/assets/images/hero-closet.svg" alt="Woman organizing a curated neutral wardrobe" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Showcase (patterns/category-showcase.php) -->
+    <section id="where-to-start" class="sagely-categories has-white-background-color">
+      <h2 class="sagely-categories__heading has-text-align-center has-ink-color has-x-large-font-size">Where Would You Like to Start?</h2>
+      <div class="sagely-categories__grid preview-cat-grid">
+        <div class="sagely-cat-card">
+          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-outfits.svg" alt="Outfit Ideas collection" /></figure>
+          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#outfits-feed">Show Me More</a></div>
+          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Outfit Ideas</h3>
+        </div>
+        <div class="sagely-cat-card">
+          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-style-guides.svg" alt="Style Guides collection" /></figure>
+          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#style-guides-feed">Show Me More</a></div>
+          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Style Guides</h3>
+        </div>
+        <div class="sagely-cat-card">
+          <figure class="sagely-cat-card__image"><img src="/assets/images/cat-trends.svg" alt="New Trends collection" /></figure>
+          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#trends-feed">Show Me More</a></div>
+          <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">New Trends</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup Banner (patterns/newsletter-banner.php) -->
+    <section class="sagely-newsletter has-white-background-color">
+      <div class="sagely-newsletter__inner">
+        <h2 class="sagely-newsletter__title has-ink-color has-x-large-font-size">LET'S MAKE GETTING DRESSED EASY AGAIN!</h2>
+        <p class="sagely-newsletter__sub has-ink-color">✦ WEEKLY OUTFIT IDEAS WRITTEN FOR WOMEN OVER 50 ✦</p>
+        <form class="sagely-newsletter-form" onsubmit="event.preventDefault(); document.getElementById('preview-status').textContent='Preview mode — live form submits to /wp-json/sagely-chic/v1/subscribe in WordPress.';">
+          <input class="sagely-newsletter-form__input" type="text" name="name" placeholder="Name" aria-label="Name" />
+          <input class="sagely-newsletter-form__input" type="email" name="email" placeholder="Email" aria-label="Email" />
+          <button class="sagely-newsletter-form__submit" type="submit">Subscribe</button>
+          <p id="preview-status" class="sagely-newsletter-form__status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Featured Posts (patterns/featured-posts.php) -->
+    <section class="sagely-loved-section has-white-background-color">
+      <div class="sagely-loved-banner has-burgundy-background-color has-white-color">
+        <h2 class="has-white-color has-x-large-font-size" style="margin:0;">Posts You Would LOVE!!!</h2>
+      </div>
+      <div class="sagely-loved-frame">
+        <div class="preview-grid-4">
+          ${lovedPosts.map(renderPostCard).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Posts (patterns/category-feed-latest.php) -->
+    <div class="sagely-strip-header has-cream-background-color">
+      <div class="sagely-strip-header__inner preview-flex">
+        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Latest<br>Posts</h2>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+      </div>
+    </div>
+    <section class="sagely-feed-section has-white-background-color">
+      <div class="sagely-feed-frame">
+        <div class="preview-grid-3">
+          ${latestPosts.map(renderPostCard).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- Outfit Ideas (patterns/category-feed-outfits.php) -->
+    <div id="outfits-feed" class="sagely-strip-header has-cream-background-color">
+      <div class="sagely-strip-header__inner preview-flex">
+        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Outfit<br>Ideas</h2>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+      </div>
+    </div>
+    <section class="sagely-feed-section has-white-background-color">
+      <div class="sagely-feed-frame">
+        <div class="preview-grid-3">
+          ${outfitPosts.map(renderPostCard).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- Style Guides (patterns/category-feed-style-guides.php) -->
+    <div id="style-guides-feed" class="sagely-strip-header has-cream-background-color">
+      <div class="sagely-strip-header__inner preview-flex">
+        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Style<br>Guides</h2>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+      </div>
+    </div>
+    <section class="sagely-feed-section has-white-background-color">
+      <div class="sagely-feed-frame">
+        <div class="preview-grid-3">
+          ${styleGuidePosts.map(renderPostCard).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- New Trends (patterns/category-feed-trends.php) -->
+    <div id="trends-feed" class="sagely-strip-header has-cream-background-color">
+      <div class="sagely-strip-header__inner preview-flex">
+        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">New<br>Trends</h2>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+      </div>
+    </div>
+    <section class="sagely-feed-section has-white-background-color">
+      <div class="sagely-feed-frame">
+        <div class="preview-grid-3">
+          ${trendPosts.map(renderPostCard).join('')}
+        </div>
+      </div>
+    </section>
+
+    <!-- Author Spotlight (patterns/author-spotlight.php) -->
+    <section id="about-author" class="sagely-author-section has-cream-background-color">
+      <div class="sagely-author-columns preview-author-grid">
+        <div class="sagely-polaroid-stack">
+          <div class="sagely-polaroid sagely-polaroid--top">
+            <figure class="wp-block-image"><img src="/assets/images/author-portrait.svg" alt="Denise Travis portrait" /></figure>
+          </div>
+          <div class="sagely-polaroid sagely-polaroid--bottom">
+            <figure class="wp-block-image"><img src="/assets/images/author-closet.svg" alt="Denise Travis in her closet" /></figure>
+            <p class="sagely-polaroid-signature">Denise Travis</p>
+          </div>
+        </div>
+        <div class="sagely-author__bio">
+          <p class="sagely-author__eyebrow has-ink-color has-medium-font-size">MEET DENISE</p>
+          <h2 class="sagely-author__greeting has-burgundy-color has-x-large-font-size">Well, hello!</h2>
+          <p class="has-ink-color has-medium-font-size">I'm <strong>Denise Travis</strong>, and I spent eighteen years as a department-store buyer deciding which clothes made it to the racks.</p>
+          <p class="has-ink-color has-medium-font-size">Then I turned fifty, stood in front of <strong>my own full closet</strong>, and realized I had nothing I wanted to wear. Funny how that works.</p>
+          <p class="has-ink-color has-medium-font-size">So <strong>I built the blog</strong> I couldn’t find. Sagely Chic is where I share real outfit ideas, honest style advice, and everything the fashion industry never bothered to tell women our age. No rules about what you’re <strong>“too old”</strong> for.</p>
+          <p class="has-ink-color has-medium-font-size">No pretending your body didn't change. Just genuinely useful style help from someone who's standing right where you are.</p>
+          <p class="has-ink-color has-medium-font-size"><strong>Pull up a chair. I'm so glad you're here.</strong></p>
+          <div class="wp-block-button is-style-sagely-hard-shadow">
+            <a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#footer">Learn More About Denise</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (parts/footer.html) -->
+  <footer id="footer" class="sagely-footer has-burgundy-background-color has-white-color">
+    <div class="sagely-footer__columns preview-footer-grid">
+      <div>
+        <p class="sagely-logo sagely-logo--inverted" style="margin:0"><a class="sagely-logo__link" href="/"><span class="sagely-logo__first">SAGELY</span><span class="sagely-logo__badge">CHIC</span></a></p>
+        <p class="sagely-footer__mission">Sagely Chic exists for women who have stopped dressing for everyone else. We cover everyday outfits, occasion dressing, wardrobe building, and honest style advice written specifically for women over 50. Founded by Denise Travis, a seasoned fashion buyer and Senior Editor, every piece of content on this site is shaped by decades of real industry knowledge and a deep respect for the woman reading it.</p>
+      </div>
+      <div>
+        <h3 class="sagely-footer__heading">Useful Links</h3>
+        <ul class="sagely-footer__links">
+          <li><a href="#footer">About Us</a></li>
+          <li><a href="#footer">Contact Us</a></li>
+          <li><a href="#footer">Privacy Policy</a></li>
+          <li><a href="#footer">Blog</a></li>
+          <li><a href="#footer">DMCA</a></li>
+          <li><a href="#footer">Editorial Guidelines Policy</a></li>
+          <li><a href="#footer">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sagely-footer__heading">Let's Stay in Touch</h3>
+        <div class="sagely-social-pills" style="display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;">
+          <a class="wp-block-button__link wp-element-button" href="https://www.pinterest.com/" target="_blank" rel="noreferrer noopener">Pinterest</a>
+          <a class="wp-block-button__link wp-element-button" href="#footer">Mail</a>
+        </div>
+      </div>
+    </div>
+    <p class="sagely-footer__factcheck">Every article on Sagely Chic is fact-checked, reviewed for accuracy, and carefully proofread before it goes live!</p>
+    <hr class="sagely-footer__divider" />
+    <p class="sagely-footer__copyright">© 2026 Sagely Chic | All Rights Reserved</p>
+  </footer>
+  <script src="/assets/js/header.js"></script>
+  <script>
+    document.querySelectorAll('.js-zip-download').forEach(function (link) {
+      link.addEventListener('click', async function (e) {
+        e.preventDefault();
+        var href = link.getAttribute('href');
+        var filename = link.getAttribute('download') || href.replace(/^\//, '');
+        var originalText = link.textContent;
+        link.textContent = 'Preparing .zip...';
+        try {
+          var res = await fetch(href, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var blob = await res.blob();
+          var zipBlob = new Blob([blob], { type: 'application/zip' });
+          var url = URL.createObjectURL(zipBlob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+        } catch (err) {
+          window.location.href = href;
+        } finally {
+          link.textContent = originalText;
+        }
+      });
+    });
+  </script>
+</body>
+</html>`;
+}
+
+const server = http.createServer((req, res) => {
+  const urlPath = (req.url || '/').split('?')[0];
+
+  if (urlPath === '/' || urlPath === '/index.html') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderPreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/sagely-chic.zip' || urlPath === '/sagely-chic-repo.zip') {
+    const filePath = path.join(__dirname, urlPath.slice(1));
+    if (fs.existsSync(filePath)) {
+      const stat = fs.statSync(filePath);
+      res.writeHead(200, {
+        'Content-Type': 'application/zip',
+        'Content-Length': stat.size,
+        'Content-Disposition': `attachment; filename="${urlPath.slice(1)}"`,
+        'X-Content-Type-Options': 'nosniff',
+        'Cache-Control': 'no-store',
+      });
+      fs.createReadStream(filePath).pipe(res);
+      return;
+    }
+  }
+
+  const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
+  const fullPath = path.join(__dirname, safePath);
+  if (fullPath.startsWith(__dirname) && fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
+    const ext = path.extname(fullPath);
+    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    fs.createReadStream(fullPath).pipe(res);
+    return;
+  }
+
+  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  res.end('Not found');
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`Sagely Chic live GitHub baseline preview running at http://${HOST}:${PORT}`);
+});
