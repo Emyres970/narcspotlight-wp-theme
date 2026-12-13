@@ -1,4 +1,27 @@
 (function () {
+  function renderConfirmation(form, title, message) {
+    var box = document.createElement('div');
+    box.className = 'sagely-newsletter-success';
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-live', 'polite');
+
+    var heading = document.createElement('h3');
+    heading.className = 'sagely-newsletter-success__title';
+    heading.textContent = title || 'Thank you!';
+
+    var body = document.createElement('p');
+    body.className = 'sagely-newsletter-success__text';
+    body.textContent = message || 'You have successfully joined our subscriber list.';
+
+    box.appendChild(heading);
+    box.appendChild(body);
+
+    form.replaceWith(box);
+    requestAnimationFrame(function () {
+      box.classList.add('is-visible');
+    });
+  }
+
   document.addEventListener('submit', async function (event) {
     var form = event.target;
     if (!form || !form.classList.contains('sagely-newsletter-form')) {
@@ -15,9 +38,12 @@
     var name = nameInput ? nameInput.value.trim() : '';
     var email = emailInput ? emailInput.value.trim() : '';
 
-    if (!email) {
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       if (statusEl) {
-        statusEl.textContent = 'Please enter your email address.';
+        statusEl.textContent = 'Please enter a valid email address.';
+      }
+      if (emailInput) {
+        emailInput.focus();
       }
       return;
     }
@@ -45,24 +71,32 @@
         body: JSON.stringify({ name: name, email: email }),
       });
 
-      var data = await response.json();
+      var data = null;
+      try {
+        data = await response.json();
+      } catch (parseErr) {
+        data = null;
+      }
+
+      if (response.ok && (!data || data.success !== false)) {
+        renderConfirmation(
+          form,
+          (data && data.title) || 'Thank you!',
+          (data && data.message) || 'You have successfully joined our subscriber list.'
+        );
+        return;
+      }
+
       if (statusEl) {
         statusEl.textContent =
-          (data && data.message) ||
-          (response.ok
-            ? 'Thank you for subscribing!'
-            : 'Unable to subscribe right now. Please try again.');
-      }
-      if (response.ok) {
-        form.reset();
+          (data && data.message) || 'Unable to subscribe right now. Please try again.';
       }
     } catch (err) {
       if (statusEl) {
-        statusEl.textContent = 'Thank you for subscribing!';
+        statusEl.textContent = 'Connection error. Please check your internet and try again.';
       }
-      form.reset();
     } finally {
-      if (submitBtn) {
+      if (submitBtn && document.body.contains(submitBtn)) {
         submitBtn.disabled = false;
       }
     }

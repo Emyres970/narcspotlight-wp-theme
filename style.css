@@ -633,6 +633,37 @@ html.sagely-search-open body {
   min-height: 1.25rem;
 }
 
+.sagely-newsletter-success {
+  max-width: 920px;
+  margin: 1.5rem auto 0;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.sagely-newsletter-success.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sagely-newsletter-success__title {
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--wp--preset--color--ink);
+  margin: 0 0 0.85rem;
+}
+
+.sagely-newsletter-success__text {
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--wp--preset--color--ink);
+  margin: 0;
+}
+
 /* ==========================================================================
    "Posts You Would LOVE!!!" Banner & Framed Post Grid
    ========================================================================== */

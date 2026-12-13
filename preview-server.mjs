@@ -344,11 +344,11 @@ function renderPreviewHtml() {
       <div class="sagely-newsletter__inner">
         <h2 class="sagely-newsletter__title has-ink-color has-x-large-font-size">LET'S MAKE SENSE OF WHAT YOU'VE BEEN THROUGH.</h2>
         <p class="sagely-newsletter__sub has-ink-color">✦ THOUGHTFUL INSIGHTS ON MANIPULATION, NARCISSISTIC RELATIONSHIPS AND THE JOURNEY BACK TO YOURSELF ✦</p>
-        <form class="sagely-newsletter-form" onsubmit="event.preventDefault(); document.getElementById('preview-status').textContent='Preview mode — live form submits to /wp-json/sagely-chic/v1/subscribe in WordPress.';">
+        <form class="sagely-newsletter-form" action="#" method="post" novalidate>
           <input class="sagely-newsletter-form__input" type="text" name="name" placeholder="Name" aria-label="Name" />
-          <input class="sagely-newsletter-form__input" type="email" name="email" placeholder="Email" aria-label="Email" />
+          <input class="sagely-newsletter-form__input" type="email" name="email" placeholder="Email" aria-label="Email" required />
           <button class="sagely-newsletter-form__submit" type="submit">Get the Newsletter</button>
-          <p id="preview-status" class="sagely-newsletter-form__status"></p>
+          <p class="sagely-newsletter-form__status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -485,6 +485,7 @@ function renderPreviewHtml() {
     <p class="sagely-footer__copyright">© 2026 Sagely Chic | All Rights Reserved</p>
   </footer>
   <script src="/assets/js/header.js"></script>
+  <script src="/assets/js/newsletter.js"></script>
   <script>
     document.querySelectorAll('.js-zip-download').forEach(function (link) {
       link.addEventListener('click', async function (e) {
@@ -524,6 +525,36 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/' || urlPath === '/index.html') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderPreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/wp-json/sagely-chic/v1/subscribe' && req.method === 'POST') {
+    let body = '';
+    req.on('data', (chunk) => {
+      body += chunk;
+    });
+    req.on('end', () => {
+      let parsed = {};
+      try {
+        parsed = JSON.parse(body || '{}');
+      } catch (e) {
+        parsed = {};
+      }
+      const email = String(parsed.email || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ success: false, message: 'Please enter a valid email address.' }));
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(
+        JSON.stringify({
+          success: true,
+          title: 'Thank you!',
+          message: 'You have successfully joined our subscriber list.',
+        })
+      );
+    });
     return;
   }
 

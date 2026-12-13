@@ -138,7 +138,111 @@ function sagely_chic_register_patterns_and_styles() {
 add_action( 'init', 'sagely_chic_register_patterns_and_styles' );
 
 /**
- * Registers a lightweight REST endpoint for the prototype newsletter form.
+ * Registers Kit newsletter settings under Settings -> Newsletter (Kit) in WP Admin.
+ */
+function sagely_chic_register_newsletter_settings() {
+	register_setting(
+		'sagely_chic_newsletter_group',
+		'sagely_chic_kit_form_id',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => function ( $value ) {
+				$clean = preg_replace( '/\D+/', '', (string) $value );
+				return $clean !== '' ? $clean : '10324891';
+			},
+			'default'           => '10324891',
+		)
+	);
+
+	register_setting(
+		'sagely_chic_newsletter_group',
+		'sagely_chic_kit_api_key',
+		array(
+			'type'              => 'string',
+			'sanitize_callback' => function ( $value ) {
+				return trim( sanitize_text_field( (string) $value ) );
+			},
+			'default'           => '',
+		)
+	);
+
+	add_settings_section(
+		'sagely_chic_kit_section',
+		__( 'Kit (ConvertKit) Connection', 'sagely-chic' ),
+		function () {
+			echo '<p>' . esc_html__( 'Connect your custom newsletter form to Kit. In your Kit dashboard, open your Form settings and turn on Incentive / Confirmation Email so new subscribers receive a confirmation link without leaving your blog.', 'sagely-chic' ) . '</p>';
+		},
+		'sagely-chic-newsletter'
+	);
+
+	add_settings_field(
+		'sagely_chic_kit_form_id',
+		__( 'Kit Form ID', 'sagely-chic' ),
+		function () {
+			$form_id = get_option( 'sagely_chic_kit_form_id', '10324891' );
+			echo '<input type="text" id="sagely_chic_kit_form_id" name="sagely_chic_kit_form_id" value="' . esc_attr( $form_id ) . '" class="regular-text" />';
+			echo '<p class="description">' . esc_html__( 'Numeric ID from your Kit form URL (default: 10324891).', 'sagely-chic' ) . '</p>';
+		},
+		'sagely-chic-newsletter',
+		'sagely_chic_kit_section'
+	);
+
+	add_settings_field(
+		'sagely_chic_kit_api_key',
+		__( 'Kit API Key', 'sagely-chic' ),
+		function () {
+			$api_key     = get_option( 'sagely_chic_kit_api_key', '' );
+			$has_key     = trim( (string) $api_key ) !== '';
+			echo '<input type="password" id="sagely_chic_kit_api_key" name="sagely_chic_kit_api_key" value="' . esc_attr( $api_key ) . '" class="regular-text" autocomplete="new-password" />';
+			echo '<p class="description">' . esc_html__( 'Found in Kit under Settings -> Developer. Stored securely in your WordPress database (never committed to GitHub).', 'sagely-chic' );
+			if ( $has_key ) {
+				echo ' <strong>' . esc_html__( 'Status: API key saved.', 'sagely-chic' ) . '</strong>';
+			}
+			echo '</p>';
+		},
+		'sagely-chic-newsletter',
+		'sagely_chic_kit_section'
+	);
+}
+add_action( 'admin_init', 'sagely_chic_register_newsletter_settings' );
+
+/**
+ * Adds the Newsletter (Kit) options page under WordPress Settings.
+ */
+function sagely_chic_add_newsletter_admin_menu() {
+	add_options_page(
+		__( 'Newsletter (Kit)', 'sagely-chic' ),
+		__( 'Newsletter (Kit)', 'sagely-chic' ),
+		'manage_options',
+		'sagely-chic-newsletter',
+		'sagely_chic_render_newsletter_settings_page'
+	);
+}
+add_action( 'admin_menu', 'sagely_chic_add_newsletter_admin_menu' );
+
+/**
+ * Renders the Settings -> Newsletter (Kit) page.
+ */
+function sagely_chic_render_newsletter_settings_page() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	?>
+	<div class="wrap">
+		<h1><?php esc_html_e( 'Narc Spotlight — Newsletter (Kit)', 'sagely-chic' ); ?></h1>
+		<form method="post" action="options.php">
+			<?php
+			settings_fields( 'sagely_chic_newsletter_group' );
+			do_settings_sections( 'sagely-chic-newsletter' );
+			submit_button( __( 'Save Kit Settings', 'sagely-chic' ) );
+			?>
+		</form>
+	</div>
+	<?php
+}
+
+/**
+ * Registers a REST endpoint for the custom newsletter signup form.
  */
 function sagely_chic_register_rest_routes() {
 	register_rest_route(
@@ -154,7 +258,118 @@ function sagely_chic_register_rest_routes() {
 add_action( 'rest_api_init', 'sagely_chic_register_rest_routes' );
 
 /**
- * Handles newsletter form submissions in the prototype.
+ * Submits a subscriber to Kit v4 (with automatic fallback to v3 if a legacy key is used).
+ *
+ * @param string $api_key Saved Kit API key.
+ * @param string $form_id Saved Kit form ID.
+ * @param string $email   Subscriber email address.
+ * @param string $name    Subscriber first name.
+ * @return true|WP_Error
+ */
+function sagely_chic_submit_to_kit( $api_key, $form_id, $email, $name ) {
+	$v4_headers = array(
+		'Content-Type'  => 'application/json',
+		'Accept'        => 'application/json',
+		'X-Kit-Api-Key' => $api_key,
+	);
+
+	// Step 1: Upsert subscriber via Kit v4 so first_name is stored on the contact.
+	$subscriber_payload = array(
+		'email_address' => $email,
+	);
+	if ( $name !== '' ) {
+		$subscriber_payload['first_name'] = $name;
+	}
+
+	$sub_response = wp_remote_post(
+		'https://api.kit.com/v4/subscribers',
+		array(
+			'headers' => $v4_headers,
+			'body'    => wp_json_encode( $subscriber_payload ),
+			'timeout' => 15,
+		)
+	);
+
+	if ( is_wp_error( $sub_response ) ) {
+		return $sub_response;
+	}
+
+	$sub_code = (int) wp_remote_retrieve_response_code( $sub_response );
+
+	// If v4 rejects the key with 401/403, try Kit legacy v3 subscribe endpoint in case a v3 key was pasted.
+	if ( in_array( $sub_code, array( 401, 403 ), true ) ) {
+		$v3_response = wp_remote_post(
+			'https://api.convertkit.com/v3/forms/' . rawurlencode( $form_id ) . '/subscribe',
+			array(
+				'headers' => array(
+					'Content-Type' => 'application/json',
+					'Accept'       => 'application/json',
+				),
+				'body'    => wp_json_encode(
+					array(
+						'api_key'    => $api_key,
+						'email'      => $email,
+						'first_name' => $name,
+					)
+				),
+				'timeout' => 15,
+			)
+		);
+
+		if ( is_wp_error( $v3_response ) ) {
+			return $v3_response;
+		}
+
+		$v3_code = (int) wp_remote_retrieve_response_code( $v3_response );
+		if ( $v3_code >= 200 && $v3_code < 300 ) {
+			return true;
+		}
+
+		return new WP_Error(
+			'kit_auth_failed',
+			__( 'Could not authenticate with Kit. Please double-check your API Key in Settings -> Newsletter (Kit).', 'sagely-chic' )
+		);
+	}
+
+	if ( $sub_code < 200 || $sub_code >= 300 ) {
+		return new WP_Error(
+			'kit_subscriber_error',
+			__( 'Unable to register your email right now. Please try again in a moment.', 'sagely-chic' )
+		);
+	}
+
+	// Step 2: Add subscriber to the configured Kit Form (triggers form confirmation email if enabled).
+	$form_response = wp_remote_post(
+		'https://api.kit.com/v4/forms/' . rawurlencode( $form_id ) . '/subscribers',
+		array(
+			'headers' => $v4_headers,
+			'body'    => wp_json_encode(
+				array(
+					'email_address' => $email,
+					'referrer'      => home_url( '/' ),
+				)
+			),
+			'timeout' => 15,
+		)
+	);
+
+	if ( is_wp_error( $form_response ) ) {
+		return $form_response;
+	}
+
+	$form_code = (int) wp_remote_retrieve_response_code( $form_response );
+	if ( $form_code < 200 || $form_code >= 300 ) {
+		return new WP_Error(
+			'kit_form_error',
+			__( 'Unable to add you to this newsletter form right now. Please try again.', 'sagely-chic' )
+		);
+	}
+
+	return true;
+}
+
+/**
+ * Handles newsletter form submissions and forwards them to Kit when configured.
  *
  * @param WP_REST_Request $request Incoming REST request.
  * @return WP_REST_Response
@@ -173,6 +388,28 @@ function sagely_chic_handle_subscribe( WP_REST_Request $request ) {
 		);
 	}
 
+	$form_id = preg_replace( '/\D+/', '', (string) get_option( 'sagely_chic_kit_form_id', '10324891' ) );
+	if ( $form_id === '' ) {
+		$form_id = '10324891';
+	}
+
+	$api_key = defined( 'SAGELY_CHIC_KIT_API_KEY' )
+		? trim( (string) SAGELY_CHIC_KIT_API_KEY )
+		: trim( (string) get_option( 'sagely_chic_kit_api_key', '' ) );
+
+	if ( $api_key !== '' ) {
+		$kit_result = sagely_chic_submit_to_kit( $api_key, $form_id, $email, $name );
+		if ( is_wp_error( $kit_result ) ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+					'message' => $kit_result->get_error_message(),
+				),
+				502
+			);
+		}
+	}
+
 	$subscribers = get_option( 'sagely_chic_subscribers', array() );
 	if ( ! is_array( $subscribers ) ) {
 		$subscribers = array();
@@ -187,7 +424,7 @@ function sagely_chic_handle_subscribe( WP_REST_Request $request ) {
 	update_option( 'sagely_chic_subscribers', $subscribers, false );
 
 	/**
-	 * Fires when a visitor subscribes via the Sagely Chic newsletter form.
+	 * Fires when a visitor subscribes via the Narc Spotlight newsletter form.
 	 *
 	 * @param string $email Subscriber email.
 	 * @param string $name  Subscriber name.
@@ -197,7 +434,8 @@ function sagely_chic_handle_subscribe( WP_REST_Request $request ) {
 	return new WP_REST_Response(
 		array(
 			'success' => true,
-			'message' => __( 'Thank you for subscribing! Check your inbox soon.', 'sagely-chic' ),
+			'title'   => __( 'Thank you!', 'sagely-chic' ),
+			'message' => __( 'You have successfully joined our subscriber list.', 'sagely-chic' ),
 		),
 		200
 	);
