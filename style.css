@@ -671,18 +671,22 @@ html.sagely-search-open body {
   padding: 1.5rem 1.5rem 3.5rem;
 }
 
-.sagely-loved-banner {
+.sagely-loved-banner,
+.sagely-loved-banner.has-burgundy-background-color,
+.sagely-loved-banner.has-army-green-background-color {
   max-width: 660px;
   margin: 0 auto 2rem;
   padding: 1.15rem 2rem;
   text-align: center;
+  background-color: var(--wp--preset--color--army-green, #3B4D3A) !important;
+  color: var(--wp--preset--color--white, #FFFFFF) !important;
 }
 
 .sagely-loved-frame {
   max-width: 1040px;
   margin-left: auto;
   margin-right: auto;
-  border: 1px solid var(--wp--preset--color--burgundy);
+  border: 4px solid var(--wp--preset--color--army-green, #3B4D3A);
   padding: 2rem;
   background-color: var(--wp--preset--color--white);
 }

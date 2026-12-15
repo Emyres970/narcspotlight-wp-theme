@@ -10,8 +10,8 @@
 ?>
 <!-- wp:group {"align":"full","backgroundColor":"white","className":"sagely-loved-section","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull sagely-loved-section has-white-background-color has-background">
-	<!-- wp:group {"backgroundColor":"burgundy","textColor":"white","className":"sagely-loved-banner","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group sagely-loved-banner has-white-color has-burgundy-background-color has-text-color has-background">
+	<!-- wp:group {"backgroundColor":"army-green","textColor":"white","className":"sagely-loved-banner","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group sagely-loved-banner has-white-color has-army-green-background-color has-text-color has-background">
 		<!-- wp:heading {"textAlign":"center","level":2,"textColor":"white","fontSize":"x-large"} -->
 		<h2 class="wp-block-heading has-text-align-center has-white-color has-text-color has-x-large-font-size"><?php esc_html_e( 'Posts You Would LOVE!!!', 'sagely-chic' ); ?></h2>
 		<!-- /wp:heading -->

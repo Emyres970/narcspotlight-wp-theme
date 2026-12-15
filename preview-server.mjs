@@ -355,7 +355,7 @@ function renderPreviewHtml() {
 
     <!-- Featured Posts (patterns/featured-posts.php) -->
     <section class="sagely-loved-section has-white-background-color">
-      <div class="sagely-loved-banner has-burgundy-background-color has-white-color">
+      <div class="sagely-loved-banner has-army-green-background-color has-white-color">
         <h2 class="has-white-color has-x-large-font-size" style="margin:0;">Posts You Would LOVE!!!</h2>
       </div>
       <div class="sagely-loved-frame">
