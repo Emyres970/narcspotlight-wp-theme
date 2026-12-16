@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.13' );
+define( 'SAGELY_CHIC_VERSION', '1.0.14' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -138,8 +138,39 @@ function sagely_chic_register_patterns_and_styles() {
 add_action( 'init', 'sagely_chic_register_patterns_and_styles' );
 
 /**
- * Clears cached block patterns and any stale database override of the front-page
- * template once per theme version update so code updates take effect immediately on upload.
+ * Registers the virtual /blog/ and /blog/page/{n}/ endpoints so /blog/ works
+ * automatically out of the box even when Settings -> Reading stays on "Your latest posts".
+ */
+function sagely_chic_register_blog_route() {
+	add_rewrite_rule( '^blog/page/([0-9]+)/?$', 'index.php?sagely_blog=1&paged=$matches[1]', 'top' );
+	add_rewrite_rule( '^blog/?$', 'index.php?sagely_blog=1', 'top' );
+}
+add_action( 'init', 'sagely_chic_register_blog_route', 1 );
+
+/**
+ * Registers the sagely_blog query variable for the /blog/ archive route.
+ *
+ * @param string[] $vars Public query variables.
+ * @return string[]
+ */
+function sagely_chic_register_blog_query_var( $vars ) {
+	$vars[] = 'sagely_blog';
+	return $vars;
+}
+add_filter( 'query_vars', 'sagely_chic_register_blog_query_var' );
+
+/**
+ * Flushes rewrite rules when activating the theme so /blog/ resolves immediately.
+ */
+function sagely_chic_flush_blog_rewrites_on_switch() {
+	sagely_chic_register_blog_route();
+	flush_rewrite_rules( false );
+}
+add_action( 'after_switch_theme', 'sagely_chic_flush_blog_rewrites_on_switch' );
+
+/**
+ * Clears cached block patterns and any stale database override of theme templates
+ * once per theme version update, and flushes rewrite rules for /blog/.
  */
 function sagely_chic_sync_theme_templates() {
 	$synced_version = (string) get_option( 'sagely_chic_synced_version', '' );
@@ -174,6 +205,7 @@ function sagely_chic_sync_theme_templates() {
 		}
 	}
 
+	flush_rewrite_rules( false );
 	update_option( 'sagely_chic_synced_version', SAGELY_CHIC_VERSION, true );
 }
 add_action( 'init', 'sagely_chic_sync_theme_templates', 5 );
@@ -231,6 +263,19 @@ function sagely_chic_normalize_search_query( $query ) {
 		return;
 	}
 
+	if ( (int) $query->get( 'sagely_blog' ) === 1 ) {
+		$query->set( 'post_type', 'post' );
+		$query->set( 'post_status', 'publish' );
+		$query->set( 'posts_per_page', 20 );
+		$query->set( 'ignore_sticky_posts', true );
+		$query->is_home     = true;
+		$query->is_archive  = false;
+		$query->is_page     = false;
+		$query->is_singular = false;
+		$query->is_404      = false;
+		return;
+	}
+
 	if ( $query->is_search() || $query->is_archive() || $query->is_home() ) {
 		$query->set( 'ignore_sticky_posts', true );
 	}
@@ -240,6 +285,52 @@ function sagely_chic_normalize_search_query( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'sagely_chic_normalize_search_query' );
+
+/**
+ * Ensures /blog/ resolves to home.html / index.html rather than front-page.html
+ * when Settings -> Reading is left at "Your latest posts".
+ *
+ * @param string[] $templates Candidate template hierarchy.
+ * @return string[]
+ */
+function sagely_chic_blog_route_template_hierarchy( $templates ) {
+	if ( (int) get_query_var( 'sagely_blog' ) === 1 ) {
+		return array( 'home.html', 'home.php', 'index.html', 'index.php' );
+	}
+
+	return $templates;
+}
+add_filter( 'frontpage_template_hierarchy', 'sagely_chic_blog_route_template_hierarchy' );
+
+/**
+ * Prevents WordPress canonical redirects from sending /blog/ back to /.
+ *
+ * @param string|false $redirect_url Canonical redirect target.
+ * @return string|false
+ */
+function sagely_chic_blog_prevent_canonical_redirect( $redirect_url ) {
+	if ( (int) get_query_var( 'sagely_blog' ) === 1 ) {
+		return false;
+	}
+
+	return $redirect_url;
+}
+add_filter( 'redirect_canonical', 'sagely_chic_blog_prevent_canonical_redirect' );
+
+/**
+ * Sets the browser document title on the /blog/ route to "Blogs".
+ *
+ * @param array $parts Document title parts.
+ * @return array
+ */
+function sagely_chic_blog_document_title_parts( $parts ) {
+	if ( (int) get_query_var( 'sagely_blog' ) === 1 ) {
+		$parts['title'] = __( 'Blogs', 'sagely-chic' );
+	}
+
+	return $parts;
+}
+add_filter( 'document_title_parts', 'sagely_chic_blog_document_title_parts' );
 
 /**
  * Removes the default "Category:", "Tag:", etc. prefix from archive headings so
