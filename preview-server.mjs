@@ -272,6 +272,7 @@ function renderPreviewHtml() {
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/post-preview">View Post Template</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/page-preview">View Page Template</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/search-preview">View Search Template</a>
+      <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/category-preview">View Category Template</a>
       <a class="preview-toolbar__btn js-zip-download" href="/sagely-chic-repo.zip" download="sagely-chic-repo.zip">Download Repo Zip (.zip)</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary js-zip-download" href="/sagely-chic.zip" download="sagely-chic.zip">Download WP Theme Zip (.zip)</a>
     </div>
@@ -684,6 +685,66 @@ function renderSearchPreviewHtml() {
     .replace('href="/search-preview">View Search Template</a>', 'href="/">View Homepage</a>');
 }
 
+function renderCategoryPreviewHtml() {
+  return renderPreviewHtml()
+    .replace(
+      /<main>[\s\S]*?<\/main>/,
+      `<main class="sagely-archive-main">
+        <div class="sagely-archive-header">
+          <div class="sagely-archive-header__inner">
+            <h1 class="wp-block-query-title sagely-archive-header__title">Surviving the Toxic Cycle</h1>
+          </div>
+        </div>
+        <div class="sagely-archive-section">
+          <div class="wp-block-query sagely-archive-query">
+            <div class="sagely-archive-frame">
+              <div class="sagely-archive-grid preview-grid-3">
+                <article class="sagely-post-card sagely-archive-card">
+                  <figure class="wp-block-post-featured-image sagely-archive-card__image">
+                    <a href="/post-preview"><img src="/assets/images/cat-surviving-toxic-cycle.jpeg" alt="How to Break Free From the Intermittent Reinforcement Trap" style="aspect-ratio:16/10;" /></a>
+                  </figure>
+                  <h2 class="wp-block-post-title sagely-archive-card__title"><a href="/post-preview">How to Break Free From the Intermittent Reinforcement Trap</a></h2>
+                  <time class="wp-block-post-date sagely-archive-card__date">December 10, 2026</time>
+                  <div class="sagely-archive-card__excerpt">
+                    <p>Why hot-and-cold affection keeps you anchored to a toxic relationship, and the clear steps that break the emotional loop.</p>
+                  </div>
+                </article>
+                <article class="sagely-post-card sagely-archive-card">
+                  <figure class="wp-block-post-featured-image sagely-archive-card__image">
+                    <a href="/post-preview"><img src="/assets/images/cat-narc-tactic-exposed.jpeg" alt="The Last Thing My Narcissistic Ex Controlled Was My Hope for Closure" style="aspect-ratio:16/10;" /></a>
+                  </figure>
+                  <h2 class="wp-block-post-title sagely-archive-card__title"><a href="/post-preview">The Last Thing My Narcissistic Ex Controlled Was My Hope for Closure</a></h2>
+                  <time class="wp-block-post-date sagely-archive-card__date">September 16, 2026</time>
+                  <div class="sagely-archive-card__excerpt">
+                    <p>When waiting for an honest apology keeps you stuck, real closure begins the day you stop negotiating your reality.</p>
+                  </div>
+                </article>
+                <article class="sagely-post-card sagely-archive-card">
+                  <figure class="wp-block-post-featured-image sagely-archive-card__image">
+                    <a href="/post-preview"><img src="/assets/images/cat-healing-recovery.jpg" alt="7 Subtle Ways Trauma Bonding Keeps You Questioning Yourself" style="aspect-ratio:16/10;" /></a>
+                  </figure>
+                  <h2 class="wp-block-post-title sagely-archive-card__title"><a href="/post-preview">7 Subtle Ways Trauma Bonding Keeps You Questioning Yourself</a></h2>
+                  <time class="wp-block-post-date sagely-archive-card__date">July 3, 2026</time>
+                  <div class="sagely-archive-card__excerpt">
+                    <p>Recognizing the quiet psychological hooks behind blame-shifting, silent treatment, and sudden periods of warmth.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <nav class="wp-block-query-pagination sagely-archive-pagination" aria-label="Pagination">
+              <div class="wp-block-query-pagination-numbers">
+                <span aria-current="page" class="page-numbers current">1</span>
+                <a class="page-numbers" href="#preview">2</a>
+              </div>
+              <a href="#preview" class="wp-block-query-pagination-next">Next</a>
+            </nav>
+          </div>
+        </div>
+      </main>`
+    )
+    .replace('href="/category-preview">View Category Template</a>', 'href="/">View Homepage</a>');
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
@@ -708,6 +769,12 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/search-preview') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderSearchPreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/category-preview') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderCategoryPreviewHtml());
     return;
   }
 

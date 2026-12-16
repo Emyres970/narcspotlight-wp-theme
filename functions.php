@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.9' );
+define( 'SAGELY_CHIC_VERSION', '1.0.10' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -155,7 +155,7 @@ function sagely_chic_sync_theme_templates() {
 	$stale_templates = get_posts(
 		array(
 			'post_type'      => array( 'wp_template', 'wp_template_part' ),
-			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page', 'search' ),
+			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page', 'search', 'archive' ),
 			'post_status'    => array( 'publish', 'draft', 'auto-draft', 'private' ),
 			'posts_per_page' => -1,
 			'tax_query'      => array(
@@ -222,19 +222,36 @@ function sagely_chic_sort_latest_posts_by_date( $query, $block ) {
 add_filter( 'query_loop_block_query_vars', 'sagely_chic_sort_latest_posts_by_date', 10, 2 );
 
 /**
- * Prevents sticky posts from pinning above relevant results on search pages and
- * formats the search query title block cleanly as "Search Results for: <query>".
+ * Prevents sticky posts from pinning above recent posts on search, archive, and blog pages.
  *
  * @param WP_Query $query Main WordPress query.
  */
 function sagely_chic_normalize_search_query( $query ) {
-	if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
 
-	$query->set( 'ignore_sticky_posts', true );
+	if ( $query->is_search() || $query->is_archive() || $query->is_home() ) {
+		$query->set( 'ignore_sticky_posts', true );
+	}
 }
 add_action( 'pre_get_posts', 'sagely_chic_normalize_search_query' );
+
+/**
+ * Removes the default "Category:", "Tag:", etc. prefix from archive headings so
+ * category pages display just the clean category name (e.g. "Surviving the Toxic Cycle").
+ *
+ * @param string $prefix Default archive title prefix.
+ * @return string
+ */
+function sagely_chic_strip_archive_title_prefix( $prefix ) {
+	if ( is_category() || is_tag() || is_tax() ) {
+		return '';
+	}
+
+	return $prefix;
+}
+add_filter( 'get_the_archive_title_prefix', 'sagely_chic_strip_archive_title_prefix' );
 
 /**
  * Normalizes the core/query-title output on search pages to "Search Results for: <term>".
