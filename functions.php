@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.2' );
+define( 'SAGELY_CHIC_VERSION', '1.0.3' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -138,14 +138,74 @@ function sagely_chic_register_patterns_and_styles() {
 add_action( 'init', 'sagely_chic_register_patterns_and_styles' );
 
 /**
- * Prevents sticky posts from pinning to the top of non-featured Query Loops (e.g. Latest Posts)
- * so posts remain strictly ordered by publication date.
+ * Clears cached block patterns and any stale database override of the front-page
+ * template once per theme version update so code updates take effect immediately on upload.
+ */
+function sagely_chic_sync_theme_templates() {
+	$synced_version = (string) get_option( 'sagely_chic_synced_version', '' );
+	if ( $synced_version === SAGELY_CHIC_VERSION ) {
+		return;
+	}
+
+	$theme = wp_get_theme();
+	if ( $theme && method_exists( $theme, 'delete_pattern_cache' ) ) {
+		$theme->delete_pattern_cache();
+	}
+
+	$stale_front_page = get_posts(
+		array(
+			'post_type'      => 'wp_template',
+			'name'           => 'front-page',
+			'post_status'    => array( 'publish', 'draft', 'auto-draft', 'private' ),
+			'posts_per_page' => -1,
+			'tax_query'      => array(
+				array(
+					'taxonomy' => 'wp_theme',
+					'field'    => 'slug',
+					'terms'    => array_values( array_unique( array( get_stylesheet(), get_template(), 'sagely-chic' ) ) ),
+				),
+			),
+		)
+	);
+
+	if ( ! empty( $stale_front_page ) ) {
+		foreach ( $stale_front_page as $template_post ) {
+			wp_delete_post( $template_post->ID, true );
+		}
+	}
+
+	update_option( 'sagely_chic_synced_version', SAGELY_CHIC_VERSION, true );
+}
+add_action( 'init', 'sagely_chic_sync_theme_templates', 5 );
+
+/**
+ * Prevents sticky posts from pinning to the top of non-featured Query Loops
+ * and enforces runtime category slugs for homepage category feed sections.
  *
  * @param array    $query Array containing parameters for WP_Query.
  * @param WP_Block $block Block instance.
  * @return array
  */
 function sagely_chic_sort_latest_posts_by_date( $query, $block ) {
+	$query_id     = isset( $block->context['queryId'] ) ? (int) $block->context['queryId'] : 0;
+	$category_map = array(
+		22 => 'healing-and-recovery',
+		23 => 'narc-tactic-exposed',
+		24 => 'surviving-the-toxic-cycle',
+	);
+
+	if ( isset( $category_map[ $query_id ] ) ) {
+		$cat_slug = $category_map[ $query_id ];
+		$cat_obj  = get_category_by_slug( $cat_slug );
+		if ( $cat_obj && ! is_wp_error( $cat_obj ) ) {
+			$query['cat'] = (int) $cat_obj->term_id;
+			unset( $query['tax_query'], $query['category_name'] );
+		} else {
+			$query['category_name'] = $cat_slug;
+			unset( $query['tax_query'] );
+		}
+	}
+
 	$sticky_mode = '';
 	if ( isset( $block->context['query']['sticky'] ) ) {
 		$sticky_mode = (string) $block->context['query']['sticky'];
@@ -153,12 +213,8 @@ function sagely_chic_sort_latest_posts_by_date( $query, $block ) {
 
 	if ( $sticky_mode !== 'only' ) {
 		$query['ignore_sticky_posts'] = true;
-		if ( empty( $query['orderby'] ) ) {
-			$query['orderby'] = 'date';
-		}
-		if ( empty( $query['order'] ) ) {
-			$query['order'] = 'DESC';
-		}
+		$query['orderby']             = 'date';
+		$query['order']               = 'DESC';
 	}
 
 	return $query;
