@@ -4,7 +4,7 @@ Theme URI: https://github.com/Emyres970/narcspotlight-wp-theme
 Author: Sagely Chic Prototype
 Author URI: https://github.com/Emyres970/narcspotlight-wp-theme
 Description: Production-ready WordPress Block Theme (Full Site Editing) modeled after the Sagely Chic editorial homepage and inner templates.
-Version: 1.0.7
+Version: 1.0.8
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.0
@@ -1187,6 +1187,23 @@ html.sagely-search-open body {
   color: var(--wp--preset--color--army-green, #3B4D3A);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.sagely-page-article {
+  padding-top: 2.25rem;
+  padding-bottom: 3.5rem;
+}
+
+.sagely-page-title {
+  margin-bottom: 1.5rem !important;
+}
+
+.sagely-page-content a {
+  text-decoration: none;
+}
+
+.sagely-page-content a:hover {
+  text-decoration: underline;
 }
 
 .sagely-single-content h2 {

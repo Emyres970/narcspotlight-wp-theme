@@ -270,6 +270,7 @@ function renderPreviewHtml() {
     <span><strong>Narc Spotlight</strong> — Homepage &amp; Post Preview (Ready to sync to GitHub)</span>
     <div class="preview-toolbar__actions">
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/post-preview">View Post Template</a>
+      <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/page-preview">View Page Template</a>
       <a class="preview-toolbar__btn js-zip-download" href="/sagely-chic-repo.zip" download="sagely-chic-repo.zip">Download Repo Zip (.zip)</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary js-zip-download" href="/sagely-chic.zip" download="sagely-chic.zip">Download WP Theme Zip (.zip)</a>
     </div>
@@ -597,6 +598,25 @@ function renderSinglePostPreviewHtml() {
     .replace('href="/post-preview">View Post Template</a>', 'href="/">View Homepage</a>');
 }
 
+function renderStandalonePagePreviewHtml() {
+  return renderPreviewHtml()
+    .replace(
+      /<main>[\s\S]*?<\/main>/,
+      `<main class="sagely-inner-main sagely-single-main sagely-page-main">
+        <article class="sagely-single-article sagely-page-article">
+          <h1 class="sagely-single-title sagely-page-title">Privacy Policy</h1>
+          <div class="sagely-single-content sagely-page-content">
+            <p>I’m Sandra Iliya, and Narc Spotlight is an independent publication. This page explains what happens to your information when you read the site, sign up for the newsletter, or write to me.</p>
+            <p>If anything here is unclear, email me at <a href="mailto:contact@narcspotlight.xyz">contact@narcspotlight.xyz</a>.</p>
+            <h2>When you write to me</h2>
+            <p>The contact form asks for your name, email address, and message. I use those details solely to reply to you—writing in doesn’t add you to the newsletter.</p>
+          </div>
+        </article>
+      </main>`
+    )
+    .replace('href="/page-preview">View Page Template</a>', 'href="/">View Homepage</a>');
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
@@ -609,6 +629,12 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/post-preview') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderSinglePostPreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/page-preview') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderStandalonePagePreviewHtml());
     return;
   }
 
