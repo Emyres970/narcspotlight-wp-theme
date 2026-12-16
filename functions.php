@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.3' );
+define( 'SAGELY_CHIC_VERSION', '1.0.4' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.

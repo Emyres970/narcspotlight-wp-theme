@@ -431,23 +431,23 @@ function renderPreviewHtml() {
       <div class="sagely-author-columns preview-author-grid">
         <div class="sagely-polaroid-stack">
           <div class="sagely-polaroid sagely-polaroid--top">
-            <figure class="wp-block-image"><img src="/assets/images/author-portrait.svg" alt="Denise Travis portrait" /></figure>
+            <figure class="wp-block-image"><img src="/assets/images/author-sandra-selfie.jpg" alt="Sandra Iliya selfie portrait" /></figure>
           </div>
           <div class="sagely-polaroid sagely-polaroid--bottom">
-            <figure class="wp-block-image"><img src="/assets/images/author-closet.svg" alt="Denise Travis in her closet" /></figure>
-            <p class="sagely-polaroid-signature">Denise Travis</p>
+            <figure class="wp-block-image"><img src="/assets/images/author-sandra-portrait.jpg" alt="Sandra Iliya smiling portrait" /></figure>
+            <p class="sagely-polaroid-signature">Sandra Iliya</p>
           </div>
         </div>
         <div class="sagely-author__bio">
-          <p class="sagely-author__eyebrow has-ink-color has-medium-font-size">MEET DENISE</p>
-          <h2 class="sagely-author__greeting has-burgundy-color has-x-large-font-size">Well, hello!</h2>
-          <p class="has-ink-color has-medium-font-size">I'm <strong>Denise Travis</strong>, and I spent eighteen years as a department-store buyer deciding which clothes made it to the racks.</p>
-          <p class="has-ink-color has-medium-font-size">Then I turned fifty, stood in front of <strong>my own full closet</strong>, and realized I had nothing I wanted to wear. Funny how that works.</p>
-          <p class="has-ink-color has-medium-font-size">So <strong>I built the blog</strong> I couldn’t find. Sagely Chic is where I share real outfit ideas, honest style advice, and everything the fashion industry never bothered to tell women our age. No rules about what you’re <strong>“too old”</strong> for.</p>
-          <p class="has-ink-color has-medium-font-size">No pretending your body didn't change. Just genuinely useful style help from someone who's standing right where you are.</p>
-          <p class="has-ink-color has-medium-font-size"><strong>Pull up a chair. I'm so glad you're here.</strong></p>
+          <p class="sagely-author__eyebrow has-ink-color has-medium-font-size">MEET SANDRA</p>
+          <h2 class="sagely-author__greeting has-army-green-color has-x-large-font-size">Well, hello!</h2>
+          <p class="has-ink-color has-medium-font-size">I’m <strong>Sandra Iliya</strong>, and I spent almost two years in a coercive relationship that left me questioning things I had once been certain about.</p>
+          <p class="has-ink-color has-medium-font-size">When I finally left, I had a lot to make sense of. The confusing behaviour, the control, and all the little things I hadn't fully recognised while I was living through them.</p>
+          <p class="has-ink-color has-medium-font-size">That experience is part of why I started <strong>Narc Spotlight</strong>. It's where I write about narcissistic behaviour, the patterns behind toxic relationships, and what it takes to understand your experience and find your footing again.</p>
+          <p class="has-ink-color has-medium-font-size">No judgement. No pretending these things are easy to figure out. Just honest stories, clear explanations, and a little more clarity along the way.</p>
+          <p class="has-ink-color has-medium-font-size"><strong>I'm so glad you're here.</strong></p>
           <div class="wp-block-button is-style-sagely-hard-shadow">
-            <a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="#footer">Learn More About Denise</a>
+            <a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="/about-us/">Learn More About Sandra</a>
           </div>
         </div>
       </div>
