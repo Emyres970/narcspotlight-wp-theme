@@ -138,6 +138,34 @@ function sagely_chic_register_patterns_and_styles() {
 add_action( 'init', 'sagely_chic_register_patterns_and_styles' );
 
 /**
+ * Prevents sticky posts from pinning to the top of non-featured Query Loops (e.g. Latest Posts)
+ * so posts remain strictly ordered by publication date.
+ *
+ * @param array    $query Array containing parameters for WP_Query.
+ * @param WP_Block $block Block instance.
+ * @return array
+ */
+function sagely_chic_sort_latest_posts_by_date( $query, $block ) {
+	$sticky_mode = '';
+	if ( isset( $block->context['query']['sticky'] ) ) {
+		$sticky_mode = (string) $block->context['query']['sticky'];
+	}
+
+	if ( $sticky_mode !== 'only' ) {
+		$query['ignore_sticky_posts'] = true;
+		if ( empty( $query['orderby'] ) ) {
+			$query['orderby'] = 'date';
+		}
+		if ( empty( $query['order'] ) ) {
+			$query['order'] = 'DESC';
+		}
+	}
+
+	return $query;
+}
+add_filter( 'query_loop_block_query_vars', 'sagely_chic_sort_latest_posts_by_date', 10, 2 );
+
+/**
  * Registers Kit newsletter settings under Settings -> Newsletter (Kit) in WP Admin.
  */
 function sagely_chic_register_newsletter_settings() {

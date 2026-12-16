@@ -743,6 +743,11 @@ html.sagely-search-open body {
   background-color: var(--wp--preset--color--white);
 }
 
+.sagely-feed-frame--latest,
+.sagely-loved-section + .sagely-strip-header + .sagely-feed-section .sagely-feed-frame {
+  border: 4px solid var(--wp--preset--color--army-green, #3B4D3A);
+}
+
 /* Shared Cream Post Card inside Query Loops */
 .sagely-post-card {
   background-color: var(--wp--preset--color--cream);
@@ -772,6 +777,21 @@ html.sagely-search-open body {
 .sagely-post-card .wp-block-post-title a {
   color: var(--wp--preset--color--burgundy);
   text-decoration: none;
+}
+
+.sagely-loved-frame .sagely-post-card .wp-block-post-title,
+.sagely-feed-frame--latest .sagely-post-card .wp-block-post-title,
+.sagely-loved-section + .sagely-strip-header + .sagely-feed-section .sagely-post-card .wp-block-post-title {
+  font-size: clamp(1.18rem, 1.5vw, 1.3rem) !important;
+  line-height: 1.32;
+  font-weight: 700;
+  color: var(--wp--preset--color--army-green, #3B4D3A) !important;
+}
+
+.sagely-loved-frame .sagely-post-card .wp-block-post-title a,
+.sagely-feed-frame--latest .sagely-post-card .wp-block-post-title a,
+.sagely-loved-section + .sagely-strip-header + .sagely-feed-section .sagely-post-card .wp-block-post-title a {
+  color: var(--wp--preset--color--army-green, #3B4D3A) !important;
 }
 
 .sagely-post-card .wp-block-post-title a:hover {

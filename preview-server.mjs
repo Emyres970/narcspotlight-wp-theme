@@ -191,6 +191,7 @@ function renderPreviewHtml() {
     .has-white-background-color { background-color: var(--wp--preset--color--white); }
     .has-white-color { color: var(--wp--preset--color--white); }
     .has-ink-color { color: var(--wp--preset--color--ink); }
+    .has-army-green-color { color: var(--wp--preset--color--army-green); }
     .has-burgundy-color { color: var(--wp--preset--color--burgundy); }
     .has-muted-color { color: var(--wp--preset--color--muted); }
     .has-hero-font-size { font-size: var(--wp--preset--font-size--hero); }
@@ -372,8 +373,8 @@ function renderPreviewHtml() {
         <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
       </div>
     </div>
-    <section class="sagely-feed-section has-white-background-color">
-      <div class="sagely-feed-frame">
+    <section class="sagely-feed-section sagely-feed-section--latest has-white-background-color">
+      <div class="sagely-feed-frame sagely-feed-frame--latest">
         <div class="preview-grid-3">
           ${latestPosts.map(renderPostCard).join('')}
         </div>

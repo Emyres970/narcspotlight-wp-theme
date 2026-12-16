@@ -26,7 +26,7 @@
 				<!-- wp:group {"backgroundColor":"cream","className":"sagely-post-card","layout":{"type":"constrained"}} -->
 				<div class="wp-block-group sagely-post-card has-cream-background-color has-background">
 					<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10"} /-->
-					<!-- wp:post-title {"isLink":true,"level":3,"textColor":"burgundy","fontSize":"medium"} /-->
+					<!-- wp:post-title {"isLink":true,"level":3,"textColor":"army-green","fontSize":"large"} /-->
 					<!-- wp:post-date {"textColor":"muted","fontSize":"small"} /-->
 				</div>
 				<!-- /wp:group -->
