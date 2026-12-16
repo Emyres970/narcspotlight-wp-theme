@@ -455,35 +455,35 @@ function renderPreviewHtml() {
   </main>
 
   <!-- Footer (parts/footer.html) -->
-  <footer id="footer" class="sagely-footer has-burgundy-background-color has-white-color">
+  <footer id="footer" class="sagely-footer has-army-green-background-color has-white-color">
     <div class="sagely-footer__columns preview-footer-grid">
       <div>
-        <p class="sagely-logo sagely-logo--inverted" style="margin:0"><a class="sagely-logo__link" href="/"><span class="sagely-logo__first">SAGELY</span><span class="sagely-logo__badge">CHIC</span></a></p>
-        <p class="sagely-footer__mission">Sagely Chic exists for women who have stopped dressing for everyone else. We cover everyday outfits, occasion dressing, wardrobe building, and honest style advice written specifically for women over 50. Founded by Denise Travis, a seasoned fashion buyer and Senior Editor, every piece of content on this site is shaped by decades of real industry knowledge and a deep respect for the woman reading it.</p>
+        <p class="sagely-logo sagely-logo--inverted" style="margin:0"><a class="sagely-logo__link" href="/"><span class="sagely-logo__first">NARC</span><span class="sagely-logo__badge">SPOTLIGHT</span></a></p>
+        <p class="sagely-footer__mission">Narc Spotlight exists for people seeking to understand narcissistic behaviour and the patterns behind toxic relationships. We cover narcissistic tactics, emotional manipulation, relationship dynamics, and the process of healing and rebuilding trust in yourself. Founded by Sandra Iliya, a writer whose work is informed by personal experience and a deep interest in understanding coercive relationships, every piece of content on this site is shaped by honest storytelling, careful observation, and a commitment to helping readers see things more clearly.</p>
       </div>
       <div>
         <h3 class="sagely-footer__heading">Useful Links</h3>
         <ul class="sagely-footer__links">
-          <li><a href="#footer">About Us</a></li>
-          <li><a href="#footer">Contact Us</a></li>
-          <li><a href="#footer">Privacy Policy</a></li>
-          <li><a href="#footer">Blog</a></li>
-          <li><a href="#footer">DMCA</a></li>
-          <li><a href="#footer">Editorial Guidelines Policy</a></li>
-          <li><a href="#footer">Terms of Service</a></li>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/contact-narc-spotlight/">Contact Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/dmca/">DMCA</a></li>
+          <li><a href="/editorial-guidelines-policy/">Editorial Guidelines Policy</a></li>
+          <li><a href="/terms-of-service/">Terms of Service</a></li>
         </ul>
       </div>
       <div>
         <h3 class="sagely-footer__heading">Let's Stay in Touch</h3>
         <div class="sagely-social-pills" style="display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;">
-          <a class="wp-block-button__link wp-element-button" href="https://www.pinterest.com/" target="_blank" rel="noreferrer noopener">Pinterest</a>
-          <a class="wp-block-button__link wp-element-button" href="#footer">Mail</a>
+          <a class="wp-block-button__link wp-element-button" href="https://pin.it/7z5WK98LG" target="_blank" rel="noreferrer noopener">Pinterest</a>
+          <a class="wp-block-button__link wp-element-button" href="mailto:contact@narcspotlight.xyz">Mail</a>
         </div>
       </div>
     </div>
-    <p class="sagely-footer__factcheck">Every article on Sagely Chic is fact-checked, reviewed for accuracy, and carefully proofread before it goes live!</p>
+    <p class="sagely-footer__factcheck">Every article on Narc Spotlight is fact-checked, reviewed for accuracy, and carefully proofread before it goes live!</p>
     <hr class="sagely-footer__divider" />
-    <p class="sagely-footer__copyright">© 2026 Sagely Chic | All Rights Reserved</p>
+    <p class="sagely-footer__copyright">© 2026 Narc Spotlight | All Rights Reserved</p>
   </footer>
   <script src="/assets/js/header.js"></script>
   <script src="/assets/js/newsletter.js"></script>

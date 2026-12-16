@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.4' );
+define( 'SAGELY_CHIC_VERSION', '1.0.5' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -152,10 +152,10 @@ function sagely_chic_sync_theme_templates() {
 		$theme->delete_pattern_cache();
 	}
 
-	$stale_front_page = get_posts(
+	$stale_templates = get_posts(
 		array(
-			'post_type'      => 'wp_template',
-			'name'           => 'front-page',
+			'post_type'      => array( 'wp_template', 'wp_template_part' ),
+			'post_name__in'  => array( 'front-page', 'footer' ),
 			'post_status'    => array( 'publish', 'draft', 'auto-draft', 'private' ),
 			'posts_per_page' => -1,
 			'tax_query'      => array(
@@ -168,8 +168,8 @@ function sagely_chic_sync_theme_templates() {
 		)
 	);
 
-	if ( ! empty( $stale_front_page ) ) {
-		foreach ( $stale_front_page as $template_post ) {
+	if ( ! empty( $stale_templates ) ) {
+		foreach ( $stale_templates as $template_post ) {
 			wp_delete_post( $template_post->ID, true );
 		}
 	}

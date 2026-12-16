@@ -4,7 +4,7 @@ Theme URI: https://github.com/Emyres970/narcspotlight-wp-theme
 Author: Sagely Chic Prototype
 Author URI: https://github.com/Emyres970/narcspotlight-wp-theme
 Description: Production-ready WordPress Block Theme (Full Site Editing) modeled after the Sagely Chic editorial homepage and inner templates.
-Version: 1.0.4
+Version: 1.0.5
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.0
@@ -87,6 +87,10 @@ body {
 }
 
 /* Footer Inverted Wordmark */
+.sagely-logo--inverted .sagely-logo__link {
+  font-size: clamp(1.5rem, 2.6vw, 1.75rem);
+}
+
 .sagely-logo--inverted .sagely-logo__first {
   color: var(--wp--preset--color--taupe-gold);
 }
@@ -904,9 +908,9 @@ html.sagely-search-open body {
    Footer
    ========================================================================== */
 .sagely-footer {
-  background-color: var(--wp--preset--color--burgundy);
+  background-color: var(--wp--preset--color--army-green, #3B4D3A) !important;
   color: var(--wp--preset--color--white);
-  padding: 3.5rem 1.5rem 2.25rem;
+  padding: 3.5rem 1.5rem 2.75rem;
 }
 
 .sagely-footer__columns {
@@ -917,27 +921,28 @@ html.sagely-search-open body {
 }
 
 .sagely-footer__mission {
-  font-size: 0.9rem;
+  font-size: 1.04rem;
   line-height: 1.7;
-  margin-top: 1.1rem;
+  margin-top: 1.25rem;
 }
 
 .sagely-footer__heading {
   color: var(--wp--preset--color--white);
-  font-size: 1.15rem;
+  font-size: 1.35rem;
+  font-weight: 700;
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .sagely-footer__links {
   list-style: disc;
-  padding-left: 1.25rem;
+  padding-left: 1.35rem;
   margin: 0;
 }
 
 .sagely-footer__links li {
-  margin-bottom: 0.45rem;
-  font-size: 0.92rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.05rem;
 }
 
 .sagely-footer__links a {
@@ -953,9 +958,33 @@ html.sagely-search-open body {
   background-color: var(--wp--preset--color--ink) !important;
   color: var(--wp--preset--color--white) !important;
   border-radius: 9999px;
-  padding: 0.5rem 1.2rem;
-  font-size: 0.875rem;
+  padding: 0.6rem 1.35rem;
+  font-size: 1rem;
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  line-height: 1.2;
+}
+
+.sagely-social-pills .wp-block-button__link[href*="pin"]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.88 1.54 1.88 1.85 0 3.27-1.95 3.27-4.76 0-2.49-1.79-4.23-4.34-4.23-2.96 0-4.69 2.22-4.69 4.51 0 .89.34 1.85.77 2.37.08.1.1.19.07.3-.08.33-.26 1.04-.29 1.19-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.35 6.93-6.35 3.64 0 6.47 2.59 6.47 6.06 0 3.61-2.28 6.52-5.44 6.52-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.13.47 5.52 0 10-4.48 10-10S17.52 2 12 2z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.88 1.54 1.88 1.85 0 3.27-1.95 3.27-4.76 0-2.49-1.79-4.23-4.34-4.23-2.96 0-4.69 2.22-4.69 4.51 0 .89.34 1.85.77 2.37.08.1.1.19.07.3-.08.33-.26 1.04-.29 1.19-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.35 6.93-6.35 3.64 0 6.47 2.59 6.47 6.06 0 3.61-2.28 6.52-5.44 6.52-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.13.47 5.52 0 10-4.48 10-10S17.52 2 12 2z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.sagely-social-pills .wp-block-button__link[href^="mailto:"]::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .sagely-social-pills .wp-block-button__link:hover {
@@ -964,23 +993,24 @@ html.sagely-search-open body {
 
 .sagely-footer__factcheck {
   max-width: 780px;
-  margin: 2.5rem auto 1.5rem;
+  margin: 2.5rem auto 1.65rem;
   text-align: center;
-  font-size: 0.875rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .sagely-footer__divider {
   max-width: 1120px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.65rem;
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .sagely-footer__copyright {
   text-align: center;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
   margin: 0;
 }
 
