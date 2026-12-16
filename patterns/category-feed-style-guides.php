@@ -1,14 +1,14 @@
 <?php
 /**
- * Title: Category Feed — Style Guides
+ * Title: Category Feed — Narc Tactic Exposed
  * Slug: sagely-chic/category-feed-style-guides
  * Categories: sagely-chic
- * Description: Cream header strip with Style Guides title and See All link above a 3-column bordered post grid.
+ * Description: Cream header strip with Narc Tactic Exposed title and See All link above a 3-column bordered post grid.
  *
  * @package Sagely_Chic
  */
 
-$sagely_cat       = get_category_by_slug( 'style-guides' );
+$sagely_cat       = get_category_by_slug( 'narc-tactic-exposed' );
 $sagely_query_arg = array(
 	'perPage'  => 3,
 	'pages'    => 0,
@@ -19,7 +19,7 @@ $sagely_query_arg = array(
 	'author'   => '',
 	'search'   => '',
 	'exclude'  => array(),
-	'sticky'   => '',
+	'sticky'   => 'ignore',
 	'inherit'  => false,
 );
 if ( $sagely_cat ) {
@@ -39,13 +39,13 @@ $sagely_query_json = wp_json_encode(
 	<!-- wp:group {"className":"sagely-strip-header__inner","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"nowrap"}} -->
 	<div class="wp-block-group sagely-strip-header__inner">
 		<!-- wp:heading {"level":2,"textColor":"ink","fontSize":"large","className":"sagely-strip-header__title"} -->
-		<h2 class="wp-block-heading sagely-strip-header__title has-ink-color has-text-color has-large-font-size"><?php echo wp_kses_post( __( 'Style<br>Guides', 'sagely-chic' ) ); ?></h2>
+		<h2 class="wp-block-heading sagely-strip-header__title has-ink-color has-text-color has-large-font-size"><?php echo wp_kses_post( __( 'Narc Tactic<br>Exposed', 'sagely-chic' ) ); ?></h2>
 		<!-- /wp:heading -->
 
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"sagely-see-all-btn"} -->
-			<div class="wp-block-button sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="/category/style-guides/"><?php echo wp_kses_post( __( 'See<br>All', 'sagely-chic' ) ); ?></a></div>
+			<div class="wp-block-button sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="/category/narc-tactic-exposed/"><?php echo wp_kses_post( __( 'See<br>All', 'sagely-chic' ) ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->
@@ -64,7 +64,7 @@ $sagely_query_json = wp_json_encode(
 				<!-- wp:group {"backgroundColor":"cream","className":"sagely-post-card","layout":{"type":"constrained"}} -->
 				<div class="wp-block-group sagely-post-card has-cream-background-color has-background">
 					<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10"} /-->
-					<!-- wp:post-title {"isLink":true,"level":3,"textColor":"burgundy","fontSize":"medium"} /-->
+					<!-- wp:post-title {"isLink":true,"level":3,"textColor":"army-green","fontSize":"large"} /-->
 					<!-- wp:post-date {"textColor":"muted","fontSize":"small"} /-->
 				</div>
 				<!-- /wp:group -->
@@ -72,7 +72,7 @@ $sagely_query_json = wp_json_encode(
 
 			<!-- wp:query-no-results -->
 				<!-- wp:paragraph {"align":"center","textColor":"muted"} -->
-				<p class="has-text-align-center has-muted-color has-text-color"><?php esc_html_e( 'Add posts to the Style Guides category to display them here.', 'sagely-chic' ); ?></p>
+				<p class="has-text-align-center has-muted-color has-text-color"><?php esc_html_e( 'Add posts to the Narc Tactic Exposed category to display them here.', 'sagely-chic' ); ?></p>
 				<!-- /wp:paragraph -->
 			<!-- /wp:query-no-results -->
 		</div>

@@ -22,7 +22,7 @@ function renderPostCard(item) {
   return `
     <article class="sagely-post-card has-cream-background-color has-background">
       <figure class="wp-block-post-featured-image" style="margin:0 0 1rem;"><a href="#preview"><img src="${item.img}" alt="${item.title}" style="aspect-ratio:16/10;display:block;width:100%;object-fit:cover;" /></a></figure>
-      <h3 class="wp-block-post-title has-burgundy-color has-text-color has-medium-font-size"><a href="#preview">${item.title}</a></h3>
+      <h3 class="wp-block-post-title has-army-green-color has-text-color has-large-font-size"><a href="#preview">${item.title}</a></h3>
       <time class="wp-block-post-date has-muted-color has-text-color has-small-font-size">${item.date}</time>
     </article>`;
 }
@@ -370,7 +370,7 @@ function renderPreviewHtml() {
     <div class="sagely-strip-header has-cream-background-color">
       <div class="sagely-strip-header__inner preview-flex">
         <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Latest<br>Posts</h2>
-        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="/blog/">See<br>All</a></div>
       </div>
     </div>
     <section class="sagely-feed-section sagely-feed-section--latest has-white-background-color">
@@ -381,11 +381,11 @@ function renderPreviewHtml() {
       </div>
     </section>
 
-    <!-- Outfit Ideas (patterns/category-feed-outfits.php) -->
-    <div id="outfits-feed" class="sagely-strip-header has-cream-background-color">
+    <!-- Healing and recovery (patterns/category-feed-outfits.php) -->
+    <div id="healing-recovery-feed" class="sagely-strip-header has-cream-background-color">
       <div class="sagely-strip-header__inner preview-flex">
-        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Outfit<br>Ideas</h2>
-        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Healing and<br>recovery</h2>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="/category/healing-and-recovery/">See<br>All</a></div>
       </div>
     </div>
     <section class="sagely-feed-section has-white-background-color">
@@ -396,11 +396,11 @@ function renderPreviewHtml() {
       </div>
     </section>
 
-    <!-- Style Guides (patterns/category-feed-style-guides.php) -->
-    <div id="style-guides-feed" class="sagely-strip-header has-cream-background-color">
+    <!-- Narc Tactic Exposed (patterns/category-feed-style-guides.php) -->
+    <div id="narc-tactic-exposed-feed" class="sagely-strip-header has-cream-background-color">
       <div class="sagely-strip-header__inner preview-flex">
-        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Style<br>Guides</h2>
-        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Narc Tactic<br>Exposed</h2>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="/category/narc-tactic-exposed/">See<br>All</a></div>
       </div>
     </div>
     <section class="sagely-feed-section has-white-background-color">
@@ -411,11 +411,11 @@ function renderPreviewHtml() {
       </div>
     </section>
 
-    <!-- New Trends (patterns/category-feed-trends.php) -->
-    <div id="trends-feed" class="sagely-strip-header has-cream-background-color">
+    <!-- Surviving The Toxic Cycle (patterns/category-feed-trends.php) -->
+    <div id="surviving-toxic-cycle-feed" class="sagely-strip-header has-cream-background-color">
       <div class="sagely-strip-header__inner preview-flex">
-        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">New<br>Trends</h2>
-        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="#preview">See<br>All</a></div>
+        <h2 class="sagely-strip-header__title has-ink-color has-large-font-size">Surviving The<br>Toxic Cycle</h2>
+        <div class="sagely-see-all-btn"><a class="wp-block-button__link wp-element-button" href="/category/surviving-the-toxic-cycle/">See<br>All</a></div>
       </div>
     </div>
     <section class="sagely-feed-section has-white-background-color">
