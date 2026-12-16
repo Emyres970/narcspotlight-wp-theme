@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.8' );
+define( 'SAGELY_CHIC_VERSION', '1.0.9' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -155,7 +155,7 @@ function sagely_chic_sync_theme_templates() {
 	$stale_templates = get_posts(
 		array(
 			'post_type'      => array( 'wp_template', 'wp_template_part' ),
-			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page' ),
+			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page', 'search' ),
 			'post_status'    => array( 'publish', 'draft', 'auto-draft', 'private' ),
 			'posts_per_page' => -1,
 			'tax_query'      => array(
@@ -220,6 +220,46 @@ function sagely_chic_sort_latest_posts_by_date( $query, $block ) {
 	return $query;
 }
 add_filter( 'query_loop_block_query_vars', 'sagely_chic_sort_latest_posts_by_date', 10, 2 );
+
+/**
+ * Prevents sticky posts from pinning above relevant results on search pages and
+ * formats the search query title block cleanly as "Search Results for: <query>".
+ *
+ * @param WP_Query $query Main WordPress query.
+ */
+function sagely_chic_normalize_search_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+		return;
+	}
+
+	$query->set( 'ignore_sticky_posts', true );
+}
+add_action( 'pre_get_posts', 'sagely_chic_normalize_search_query' );
+
+/**
+ * Normalizes the core/query-title output on search pages to "Search Results for: <term>".
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block data.
+ * @return string
+ */
+function sagely_chic_format_search_query_title( $block_content, $block ) {
+	if ( ! is_search() || empty( $block['attrs']['type'] ) || $block['attrs']['type'] !== 'search' ) {
+		return $block_content;
+	}
+
+	$search_query = trim( get_search_query() );
+	$heading_text = $search_query !== ''
+		? sprintf( __( 'Search Results for: %s', 'sagely-chic' ), $search_query )
+		: __( 'Search Results', 'sagely-chic' );
+
+	if ( preg_match( '/^(<h[1-6]\b[^>]*>)(.*?)(<\/h[1-6]>)$/is', trim( $block_content ), $matches ) ) {
+		return $matches[1] . esc_html( $heading_text ) . $matches[3];
+	}
+
+	return '<h1 class="wp-block-query-title sagely-search-title has-ink-color has-text-color">' . esc_html( $heading_text ) . '</h1>';
+}
+add_filter( 'render_block_core/query-title', 'sagely_chic_format_search_query_title', 10, 2 );
 
 /**
  * Registers Kit newsletter settings under Settings -> Newsletter (Kit) in WP Admin.
@@ -616,11 +656,10 @@ add_shortcode( 'sagely_breadcrumbs', 'sagely_chic_breadcrumbs_shortcode' );
  * @return string
  */
 function sagely_chic_post_meta_shortcode() {
-	if ( ! is_singular() ) {
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
 		return '';
 	}
-
-	$post_id      = get_the_ID();
 	$author_id    = (int) get_post_field( 'post_author', $post_id );
 	$display_name = trim( (string) get_the_author_meta( 'display_name', $author_id ) );
 	if ( $display_name === '' || strcasecmp( $display_name, 'Sandra' ) === 0 ) {
@@ -836,3 +875,37 @@ function sagely_chic_related_posts_shortcode() {
 	return ob_get_clean();
 }
 add_shortcode( 'sagely_related_posts', 'sagely_chic_related_posts_shortcode' );
+
+/**
+ * Renders the folder icon and comma-separated category links for loop cards (e.g. search results).
+ *
+ * @return string
+ */
+function sagely_chic_post_categories_shortcode() {
+	$post_id = get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+
+	$categories = get_the_category( $post_id );
+	if ( empty( $categories ) ) {
+		return '';
+	}
+
+	$cat_links = array();
+	foreach ( $categories as $cat ) {
+		$cat_links[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '">' . esc_html( $cat->name ) . '</a>';
+	}
+
+	ob_start();
+	?>
+	<div class="sagely-post-footer-nav__row sagely-search-card__cats">
+		<span class="sagely-post-footer-nav__icon" aria-hidden="true">
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+		</span>
+		<span class="sagely-post-footer-nav__links"><?php echo wp_kses_post( implode( ', ', $cat_links ) ); ?></span>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'sagely_post_categories', 'sagely_chic_post_categories_shortcode' );

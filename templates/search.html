@@ -1,51 +1,53 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","align":"full","layout":{"type":"default"}} -->
-<main class="wp-block-group alignfull">
-	<!-- wp:group {"align":"full","backgroundColor":"cream","className":"sagely-strip-header","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group alignfull sagely-strip-header has-cream-background-color has-background">
-		<!-- wp:group {"className":"sagely-strip-header__inner","layout":{"type":"constrained"}} -->
-		<div class="wp-block-group sagely-strip-header__inner">
-			<!-- wp:query-title {"type":"search","textColor":"ink","fontSize":"xx-large"} /-->
-			<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search articles...","buttonText":"Search"} /-->
-		</div>
-		<!-- /wp:group -->
+<!-- wp:group {"tagName":"main","align":"full","className":"sagely-search-main","layout":{"type":"default"}} -->
+<main class="wp-block-group alignfull sagely-search-main">
+	<!-- wp:group {"className":"sagely-search-header-card","layout":{"type":"default"}} -->
+	<div class="wp-block-group sagely-search-header-card">
+		<!-- wp:query-title {"type":"search","textColor":"ink","className":"sagely-search-title"} /-->
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"align":"full","className":"sagely-feed-section","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group alignfull sagely-feed-section">
-		<!-- wp:group {"className":"sagely-feed-frame","layout":{"type":"constrained"}} -->
-		<div class="wp-block-group sagely-feed-frame">
-			<!-- wp:query {"queryId":12,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true}} -->
-			<div class="wp-block-query">
-				<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
-					<!-- wp:group {"backgroundColor":"cream","className":"sagely-post-card","layout":{"type":"constrained"}} -->
-					<div class="wp-block-group sagely-post-card has-cream-background-color has-background">
-						<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10"} /-->
-						<!-- wp:post-title {"isLink":true,"level":2,"textColor":"burgundy","fontSize":"medium"} /-->
-						<!-- wp:post-date {"textColor":"muted","fontSize":"small"} /-->
-					</div>
-					<!-- /wp:group -->
-				<!-- /wp:post-template -->
+	<!-- wp:query {"queryId":12,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":true},"className":"sagely-search-query"} -->
+	<div class="wp-block-query sagely-search-query">
+		<!-- wp:post-template {"className":"sagely-search-list","layout":{"type":"default"}} -->
+			<!-- wp:group {"className":"sagely-search-card","layout":{"type":"default"}} -->
+			<div class="wp-block-group sagely-search-card">
+				<!-- wp:post-title {"isLink":true,"level":2,"textColor":"ink","className":"sagely-search-card__title"} /-->
 
-				<!-- wp:query-pagination {"className":"sagely-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
-					<!-- wp:query-pagination-previous /-->
-					<!-- wp:query-pagination-numbers /-->
-					<!-- wp:query-pagination-next /-->
-				<!-- /wp:query-pagination -->
+				<!-- wp:shortcode -->
+				[sagely_post_meta]
+				<!-- /wp:shortcode -->
 
-				<!-- wp:query-no-results -->
-					<!-- wp:paragraph {"align":"center","textColor":"muted"} -->
-					<p class="has-text-align-center has-muted-color has-text-color">Sorry, no articles matched your search. Try another keyword above.</p>
-					<!-- /wp:paragraph -->
-				<!-- /wp:query-no-results -->
+				<!-- wp:post-featured-image {"isLink":true,"className":"sagely-search-card__featured"} /-->
+
+				<!-- wp:post-excerpt {"showMoreOnNewLine":false,"excerptLength":36,"className":"sagely-search-card__excerpt"} /-->
+
+				<!-- wp:shortcode -->
+				[sagely_post_categories]
+				<!-- /wp:shortcode -->
 			</div>
-			<!-- /wp:query -->
-		</div>
-		<!-- /wp:group -->
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"paginationArrow":"arrow","className":"sagely-search-pagination","layout":{"type":"flex","justifyContent":"left"}} -->
+			<!-- wp:query-pagination-previous {"label":"Previous"} /-->
+			<!-- wp:query-pagination-numbers {"midSize":1} /-->
+			<!-- wp:query-pagination-next {"label":"Next"} /-->
+		<!-- /wp:query-pagination -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:group {"className":"sagely-search-empty-card","layout":{"type":"default"}} -->
+			<div class="wp-block-group sagely-search-empty-card">
+				<!-- wp:paragraph {"textColor":"muted","className":"sagely-search-empty-card__text"} -->
+				<p class="sagely-search-empty-card__text has-muted-color has-text-color">Sorry, no articles matched your search. Try searching for another keyword below.</p>
+				<!-- /wp:paragraph -->
+				<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search Narc Spotlight...","buttonText":"Search","className":"sagely-search-empty-card__form"} /-->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:query-no-results -->
 	</div>
-	<!-- /wp:group -->
+	<!-- /wp:query -->
 </main>
 <!-- /wp:group -->
 

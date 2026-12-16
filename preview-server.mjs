@@ -271,6 +271,7 @@ function renderPreviewHtml() {
     <div class="preview-toolbar__actions">
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/post-preview">View Post Template</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/page-preview">View Page Template</a>
+      <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/search-preview">View Search Template</a>
       <a class="preview-toolbar__btn js-zip-download" href="/sagely-chic-repo.zip" download="sagely-chic-repo.zip">Download Repo Zip (.zip)</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary js-zip-download" href="/sagely-chic.zip" download="sagely-chic.zip">Download WP Theme Zip (.zip)</a>
     </div>
@@ -617,6 +618,72 @@ function renderStandalonePagePreviewHtml() {
     .replace('href="/page-preview">View Page Template</a>', 'href="/">View Homepage</a>');
 }
 
+function renderSearchPreviewHtml() {
+  return renderPreviewHtml()
+    .replace(
+      /<main>[\s\S]*?<\/main>/,
+      `<main class="sagely-search-main">
+        <div class="sagely-search-header-card">
+          <h1 class="wp-block-query-title sagely-search-title">Search Results for: Narcissist</h1>
+        </div>
+        <div class="wp-block-query sagely-search-query">
+          <ul class="wp-block-post-template sagely-search-list">
+            <li class="wp-block-post">
+              <div class="wp-block-group sagely-search-card">
+                <h2 class="wp-block-post-title sagely-search-card__title"><a href="/post-preview">How to Silence a Narcissist with Just One Text</a></h2>
+                <div class="sagely-single-meta">
+                  <time datetime="2026-12-10">December 10, 2026</time>
+                  <span class="sagely-single-meta__by">by</span>
+                  <a class="sagely-single-meta__author" href="#preview">Sandra Iliya</a>
+                </div>
+                <figure class="wp-block-post-featured-image sagely-search-card__featured">
+                  <a href="/post-preview"><img src="/assets/images/cat-narc-tactic-exposed.jpeg" alt="How to Silence a Narcissist with Just One Text" /></a>
+                </figure>
+                <div class="wp-block-post-excerpt sagely-search-card__excerpt">
+                  <p class="wp-block-post-excerpt__excerpt">Short, grounded responses that cut off circular arguments before they escalate, translated into real-world boundaries you can use right away.</p>
+                </div>
+                <div class="sagely-post-footer-nav__row sagely-search-card__cats">
+                  <span class="sagely-post-footer-nav__icon" aria-hidden="true">&#128193;</span>
+                  <span class="sagely-post-footer-nav__links"><a href="/category/narc-tactic-exposed/">Narc Tactic Exposed</a>, <a href="/category/surviving-the-toxic-cycle/">Surviving The Toxic Cycle</a></span>
+                </div>
+              </div>
+            </li>
+            <li class="wp-block-post">
+              <div class="wp-block-group sagely-search-card">
+                <h2 class="wp-block-post-title sagely-search-card__title"><a href="/post-preview">Rebuilding Self-Trust After a Coercive Relationship</a></h2>
+                <div class="sagely-single-meta">
+                  <time datetime="2026-12-06">December 6, 2026</time>
+                  <span class="sagely-single-meta__by">by</span>
+                  <a class="sagely-single-meta__author" href="#preview">Sandra Iliya</a>
+                </div>
+                <figure class="wp-block-post-featured-image sagely-search-card__featured">
+                  <a href="/post-preview"><img src="/assets/images/cat-healing-recovery.jpg" alt="Rebuilding Self-Trust After a Coercive Relationship" /></a>
+                </figure>
+                <div class="wp-block-post-excerpt sagely-search-card__excerpt">
+                  <p class="wp-block-post-excerpt__excerpt">The quiet daily habits that help you stop second-guessing your memory and feel steady in your own judgement again.</p>
+                </div>
+                <div class="sagely-post-footer-nav__row sagely-search-card__cats">
+                  <span class="sagely-post-footer-nav__icon" aria-hidden="true">&#128193;</span>
+                  <span class="sagely-post-footer-nav__links"><a href="/category/healing-and-recovery/">Healing and recovery</a></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <nav class="wp-block-query-pagination sagely-search-pagination" aria-label="Pagination">
+            <div class="wp-block-query-pagination-numbers">
+              <span aria-current="page" class="page-numbers current">1</span>
+              <a class="page-numbers" href="#preview">2</a>
+              <span class="page-numbers dots">&hellip;</span>
+              <a class="page-numbers" href="#preview">12</a>
+            </div>
+            <a href="#preview" class="wp-block-query-pagination-next">Next <span class="wp-block-query-pagination-next-arrow is-arrow-arrow" aria-hidden="true">&rarr;</span></a>
+          </nav>
+        </div>
+      </main>`
+    )
+    .replace('href="/search-preview">View Search Template</a>', 'href="/">View Homepage</a>');
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
@@ -635,6 +702,12 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/page-preview') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderStandalonePagePreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/search-preview') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderSearchPreviewHtml());
     return;
   }
 
