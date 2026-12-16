@@ -273,6 +273,7 @@ function renderPreviewHtml() {
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/page-preview">View Page Template</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/search-preview">View Search Template</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/category-preview">View Category Template</a>
+      <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/author-preview">View Author Template</a>
       <a class="preview-toolbar__btn js-zip-download" href="/sagely-chic-repo.zip" download="sagely-chic-repo.zip">Download Repo Zip (.zip)</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary js-zip-download" href="/sagely-chic.zip" download="sagely-chic.zip">Download WP Theme Zip (.zip)</a>
     </div>
@@ -745,6 +746,65 @@ function renderCategoryPreviewHtml() {
     .replace('href="/category-preview">View Category Template</a>', 'href="/">View Homepage</a>');
 }
 
+function renderAuthorPreviewHtml() {
+  return renderPreviewHtml()
+    .replace(
+      /<main>[\s\S]*?<\/main>/,
+      `<main class="sagely-archive-main sagely-author-archive-main">
+        <header class="sagely-author-archive-header">
+          <div class="sagely-author-archive-header__inner">
+            <figure class="sagely-author-archive-header__avatar">
+              <img src="/assets/images/author-sandra-selfie.jpg" alt="Sandra Iliya" />
+            </figure>
+            <h1 class="sagely-author-archive-header__name">Sandra Iliya</h1>
+            <p class="sagely-author-archive-header__email">
+              <a href="mailto:contact@narcspotlight.xyz">contact@narcspotlight.xyz</a>
+            </p>
+            <p class="sagely-author-archive-header__bio">Sandra Iliya here, founder and Senior Editor of Narc Spotlight. After spending almost two years in a coercive relationship, I launched this site to help people recognise narcissistic behaviour, understand the patterns behind toxic relationships, and rebuild trust in themselves.</p>
+          </div>
+        </header>
+        <div class="sagely-archive-section">
+          <div class="wp-block-query sagely-archive-query">
+            <div class="sagely-archive-frame">
+              <div class="sagely-archive-grid preview-grid-3">
+                <article class="sagely-post-card sagely-archive-card sagely-author-archive-card">
+                  <figure class="wp-block-post-featured-image sagely-archive-card__image">
+                    <a href="/post-preview"><img src="/assets/images/cat-narc-tactic-exposed.jpeg" alt="8 Ways to Protect Your Peace Without Questioning Your Reality" style="aspect-ratio:16/10;" /></a>
+                  </figure>
+                  <h2 class="wp-block-post-title sagely-archive-card__title"><a href="/post-preview">8 Ways to Protect Your Peace Without Questioning Your Reality</a></h2>
+                </article>
+                <article class="sagely-post-card sagely-archive-card sagely-author-archive-card">
+                  <figure class="wp-block-post-featured-image sagely-archive-card__image">
+                    <a href="/post-preview"><img src="/assets/images/cat-healing-recovery.jpg" alt="10 Things You Should Stop Feeling Guilty About After Leaving" style="aspect-ratio:16/10;" /></a>
+                  </figure>
+                  <h2 class="wp-block-post-title sagely-archive-card__title"><a href="/post-preview">10 Things You Should Stop Feeling Guilty About After Leaving</a></h2>
+                </article>
+                <article class="sagely-post-card sagely-archive-card sagely-author-archive-card">
+                  <figure class="wp-block-post-featured-image sagely-archive-card__image">
+                    <a href="/post-preview"><img src="/assets/images/cat-surviving-toxic-cycle.jpeg" alt="12 Things Survivors Wish They Had Recognized Sooner" style="aspect-ratio:16/10;" /></a>
+                  </figure>
+                  <h2 class="wp-block-post-title sagely-archive-card__title"><a href="/post-preview">12 Things Survivors Wish They Had Recognized Sooner</a></h2>
+                </article>
+              </div>
+            </div>
+            <nav class="wp-block-query-pagination sagely-archive-pagination" aria-label="Pagination">
+              <div class="wp-block-query-pagination-numbers">
+                <span aria-current="page" class="page-numbers current">1</span>
+                <a class="page-numbers" href="#preview">2</a>
+                <a class="page-numbers" href="#preview">3</a>
+                <a class="page-numbers" href="#preview">4</a>
+                <span class="page-numbers dots">&hellip;</span>
+                <a class="page-numbers" href="#preview">12</a>
+              </div>
+              <a href="#preview" class="wp-block-query-pagination-next">Next</a>
+            </nav>
+          </div>
+        </div>
+      </main>`
+    )
+    .replace('href="/author-preview">View Author Template</a>', 'href="/">View Homepage</a>');
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
@@ -775,6 +835,12 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/category-preview') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderCategoryPreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/author-preview') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderAuthorPreviewHtml());
     return;
   }
 

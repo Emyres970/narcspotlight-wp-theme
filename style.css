@@ -4,7 +4,7 @@ Theme URI: https://github.com/Emyres970/narcspotlight-wp-theme
 Author: Sagely Chic Prototype
 Author URI: https://github.com/Emyres970/narcspotlight-wp-theme
 Description: Production-ready WordPress Block Theme (Full Site Editing) modeled after the Sagely Chic editorial homepage and inner templates.
-Version: 1.0.10
+Version: 1.0.11
 Requires at least: 6.7
 Tested up to: 6.9
 Requires PHP: 8.0
@@ -1818,6 +1818,77 @@ html.sagely-search-open body {
 }
 
 /* ==========================================================================
+   Author Archive Header (Circular Avatar, Name, Email, Centered Bio)
+   ========================================================================== */
+.sagely-author-archive-header {
+  background-color: var(--wp--preset--color--cream);
+  padding: 2.85rem 1.35rem 3.25rem;
+  text-align: center;
+}
+
+.sagely-author-archive-header__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.sagely-author-archive-header__avatar {
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 1.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.sagely-author-archive-header__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.sagely-author-archive-header__name {
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 3.2vw, 2rem);
+  line-height: 1.25;
+  color: var(--wp--preset--color--ink);
+  margin: 0 0 1.15rem;
+}
+
+.sagely-author-archive-header__email {
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--wp--preset--color--ink);
+  margin: 0 0 1.65rem;
+}
+
+.sagely-author-archive-header__email a {
+  color: var(--wp--preset--color--ink);
+  text-decoration: none;
+}
+
+.sagely-author-archive-header__email a:hover {
+  color: var(--wp--preset--color--army-green, #3B4D3A);
+  text-decoration: underline;
+}
+
+.sagely-author-archive-header__bio {
+  font-family: var(--wp--preset--font-family--montserrat);
+  font-size: 1.14rem;
+  line-height: 1.85;
+  color: var(--wp--preset--color--ink);
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.sagely-author-archive-card.sagely-post-card .sagely-archive-card__title,
+.sagely-author-archive-card.sagely-post-card h2.wp-block-post-title {
+  margin-bottom: 0 !important;
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Mobile Parity with Screenshots)
    ========================================================================== */
 @media (max-width: 781px) {
@@ -1847,6 +1918,19 @@ html.sagely-search-open body {
   .sagely-archive-card.sagely-post-card .sagely-archive-card__title,
   .sagely-archive-card.sagely-post-card h2.wp-block-post-title {
     font-size: 1.7rem !important;
+  }
+
+  .sagely-archive-pagination,
+  .sagely-archive-pagination .wp-block-query-pagination-numbers {
+    gap: 0.45rem;
+  }
+
+  .sagely-archive-pagination .page-numbers,
+  .sagely-archive-pagination .wp-block-query-pagination-previous,
+  .sagely-archive-pagination .wp-block-query-pagination-next {
+    min-width: 44px;
+    height: 46px;
+    padding: 0 0.8rem;
   }
 
   .sagely-author-columns {

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.10' );
+define( 'SAGELY_CHIC_VERSION', '1.0.11' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -155,7 +155,7 @@ function sagely_chic_sync_theme_templates() {
 	$stale_templates = get_posts(
 		array(
 			'post_type'      => array( 'wp_template', 'wp_template_part' ),
-			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page', 'search', 'archive' ),
+			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page', 'search', 'archive', 'author' ),
 			'post_status'    => array( 'publish', 'draft', 'auto-draft', 'private' ),
 			'posts_per_page' => -1,
 			'tax_query'      => array(
@@ -926,3 +926,45 @@ function sagely_chic_post_categories_shortcode() {
 	return ob_get_clean();
 }
 add_shortcode( 'sagely_post_categories', 'sagely_chic_post_categories_shortcode' );
+
+/**
+ * Renders the cream author archive hero header with circular avatar, author name,
+ * contact email, and centered bio.
+ *
+ * @return string
+ */
+function sagely_chic_author_header_shortcode() {
+	$author    = get_queried_object();
+	$author_id = ( $author instanceof WP_User ) ? (int) $author->ID : (int) get_query_var( 'author' );
+
+	$display_name = $author_id ? trim( (string) get_the_author_meta( 'display_name', $author_id ) ) : '';
+	if ( $display_name === '' || strcasecmp( $display_name, 'Sandra' ) === 0 ) {
+		$display_name = 'Sandra Iliya';
+	}
+
+	$contact_email = 'contact@narcspotlight.xyz';
+	$avatar_url    = get_theme_file_uri( 'assets/images/author-sandra-selfie.jpg' );
+	$default_bio   = __( 'Sandra Iliya here, founder and Senior Editor of Narc Spotlight. After spending almost two years in a coercive relationship, I launched this site to help people recognise narcissistic behaviour, understand the patterns behind toxic relationships, and rebuild trust in themselves.', 'sagely-chic' );
+	$raw_bio       = $author_id ? trim( (string) get_the_author_meta( 'description', $author_id ) ) : '';
+	$bio_text      = ( $raw_bio !== '' && stripos( $raw_bio, 'sagely' ) === false && stripos( $raw_bio, 'denise' ) === false )
+		? $raw_bio
+		: $default_bio;
+
+	ob_start();
+	?>
+	<header class="sagely-author-archive-header">
+		<div class="sagely-author-archive-header__inner">
+			<figure class="sagely-author-archive-header__avatar">
+				<img src="<?php echo esc_url( $avatar_url ); ?>" alt="<?php echo esc_attr( $display_name ); ?>" />
+			</figure>
+			<h1 class="sagely-author-archive-header__name"><?php echo esc_html( $display_name ); ?></h1>
+			<p class="sagely-author-archive-header__email">
+				<a href="<?php echo esc_url( 'mailto:' . $contact_email ); ?>"><?php echo esc_html( $contact_email ); ?></a>
+			</p>
+			<p class="sagely-author-archive-header__bio"><?php echo esc_html( $bio_text ); ?></p>
+		</div>
+	</header>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'sagely_author_header', 'sagely_chic_author_header_shortcode' );
