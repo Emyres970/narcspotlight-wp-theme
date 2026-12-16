@@ -324,17 +324,17 @@ function renderPreviewHtml() {
       <div class="sagely-categories__grid preview-cat-grid">
         <div class="sagely-cat-card">
           <figure class="sagely-cat-card__image"><img src="/assets/images/cat-healing-recovery.jpg" alt="Healing &amp; Recovery collection" /></figure>
-          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/healing-and-recovery/">Show Me More</a></div>
+          <div class="wp-block-buttons"><div class="wp-block-button sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/healing-and-recovery/">Show Me More</a></div></div>
           <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Healing &amp; Recovery</h3>
         </div>
         <div class="sagely-cat-card">
           <figure class="sagely-cat-card__image"><img src="/assets/images/cat-narc-tactic-exposed.jpeg" alt="Narc Tactic Exposed collection" /></figure>
-          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/narc-tactic-exposed/">Show Me More</a></div>
+          <div class="wp-block-buttons"><div class="wp-block-button sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/narc-tactic-exposed/">Show Me More</a></div></div>
           <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Narc Tactic Exposed</h3>
         </div>
         <div class="sagely-cat-card">
           <figure class="sagely-cat-card__image"><img src="/assets/images/cat-surviving-toxic-cycle.jpeg" alt="Surviving The Toxic Cycle collection" /></figure>
-          <div class="sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/surviving-the-toxic-cycle/">Show Me More</a></div>
+          <div class="wp-block-buttons"><div class="wp-block-button sagely-overlap-btn"><a class="wp-block-button__link wp-element-button has-ink-color has-taupe-gold-background-color" href="https://dev.narcspotlight.xyz/category/surviving-the-toxic-cycle/">Show Me More</a></div></div>
           <h3 class="sagely-cat-card__label has-ink-color has-large-font-size">Surviving The Toxic Cycle</h3>
         </div>
       </div>
