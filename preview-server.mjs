@@ -274,6 +274,7 @@ function renderPreviewHtml() {
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/search-preview">View Search Template</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/category-preview">View Category Template</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/author-preview">View Author Template</a>
+      <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/blog-preview">View Blog Template</a>
       <a class="preview-toolbar__btn js-zip-download" href="/sagely-chic-repo.zip" download="sagely-chic-repo.zip">Download Repo Zip (.zip)</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary js-zip-download" href="/sagely-chic.zip" download="sagely-chic.zip">Download WP Theme Zip (.zip)</a>
     </div>
@@ -805,6 +806,13 @@ function renderAuthorPreviewHtml() {
     .replace('href="/author-preview">View Author Template</a>', 'href="/">View Homepage</a>');
 }
 
+function renderBlogPreviewHtml() {
+  return renderCategoryPreviewHtml()
+    .replace('Surviving the Toxic Cycle</h1>', 'Blogs</h1>')
+    .replace('href="/">View Homepage</a>', 'href="/category-preview">View Category Template</a>')
+    .replace('href="/blog-preview">View Blog Template</a>', 'href="/">View Homepage</a>');
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
@@ -841,6 +849,12 @@ const server = http.createServer((req, res) => {
   if (urlPath === '/author-preview') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderAuthorPreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/blog-preview') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderBlogPreviewHtml());
     return;
   }
 

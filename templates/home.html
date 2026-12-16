@@ -1,0 +1,54 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","className":"sagely-archive-main","layout":{"type":"default"}} -->
+<main class="wp-block-group alignfull sagely-archive-main">
+	<!-- wp:group {"align":"full","backgroundColor":"cream","className":"sagely-archive-header","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull sagely-archive-header has-cream-background-color has-background">
+		<!-- wp:group {"className":"sagely-archive-header__inner","layout":{"type":"default"}} -->
+		<div class="wp-block-group sagely-archive-header__inner">
+			<!-- wp:heading {"textAlign":"center","level":1,"textColor":"ink","className":"sagely-archive-header__title"} -->
+			<h1 class="wp-block-heading has-text-align-center sagely-archive-header__title has-ink-color has-text-color">Blogs</h1>
+			<!-- /wp:heading -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"full","className":"sagely-archive-section","layout":{"type":"default"}} -->
+	<div class="wp-block-group alignfull sagely-archive-section">
+		<!-- wp:query {"queryId":10,"query":{"perPage":20,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"ignore","inherit":true},"className":"sagely-archive-query"} -->
+		<div class="wp-block-query sagely-archive-query">
+			<!-- wp:group {"className":"sagely-archive-frame","layout":{"type":"default"}} -->
+			<div class="wp-block-group sagely-archive-frame">
+				<!-- wp:post-template {"className":"sagely-archive-grid","layout":{"type":"grid","columnCount":3}} -->
+					<!-- wp:group {"backgroundColor":"cream","className":"sagely-post-card sagely-archive-card","layout":{"type":"default"}} -->
+					<div class="wp-block-group sagely-post-card sagely-archive-card has-cream-background-color has-background">
+						<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/10","className":"sagely-archive-card__image"} /-->
+						<!-- wp:post-title {"isLink":true,"level":2,"textColor":"army-green","className":"sagely-archive-card__title"} /-->
+						<!-- wp:post-date {"className":"sagely-archive-card__date"} /-->
+						<!-- wp:post-excerpt {"showMoreOnNewLine":false,"excerptLength":28,"className":"sagely-archive-card__excerpt"} /-->
+					</div>
+					<!-- /wp:group -->
+				<!-- /wp:post-template -->
+
+				<!-- wp:query-no-results -->
+					<!-- wp:paragraph {"align":"center","textColor":"muted"} -->
+					<p class="has-text-align-center has-muted-color has-text-color">No posts have been published yet.</p>
+					<!-- /wp:paragraph -->
+				<!-- /wp:query-no-results -->
+			</div>
+			<!-- /wp:group -->
+
+			<!-- wp:query-pagination {"paginationArrow":"none","className":"sagely-archive-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+				<!-- wp:query-pagination-previous {"label":"Previous"} /-->
+				<!-- wp:query-pagination-numbers {"midSize":1} /-->
+				<!-- wp:query-pagination-next {"label":"Next"} /-->
+			<!-- /wp:query-pagination -->
+		</div>
+		<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

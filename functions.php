@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.11' );
+define( 'SAGELY_CHIC_VERSION', '1.0.13' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -155,7 +155,7 @@ function sagely_chic_sync_theme_templates() {
 	$stale_templates = get_posts(
 		array(
 			'post_type'      => array( 'wp_template', 'wp_template_part' ),
-			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page', 'search', 'archive', 'author' ),
+			'post_name__in'  => array( 'front-page', 'footer', 'single', 'page', 'search', 'archive', 'author', '404', 'index', 'home' ),
 			'post_status'    => array( 'publish', 'draft', 'auto-draft', 'private' ),
 			'posts_per_page' => -1,
 			'tax_query'      => array(
@@ -233,6 +233,10 @@ function sagely_chic_normalize_search_query( $query ) {
 
 	if ( $query->is_search() || $query->is_archive() || $query->is_home() ) {
 		$query->set( 'ignore_sticky_posts', true );
+	}
+
+	if ( $query->is_home() ) {
+		$query->set( 'posts_per_page', 20 );
 	}
 }
 add_action( 'pre_get_posts', 'sagely_chic_normalize_search_query' );
