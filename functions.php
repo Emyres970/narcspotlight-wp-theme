@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SAGELY_CHIC_VERSION', '1.0.6' );
+define( 'SAGELY_CHIC_VERSION', '1.0.7' );
 
 /**
  * Returns a file-modification-based cache-busting version for theme assets.
@@ -155,7 +155,7 @@ function sagely_chic_sync_theme_templates() {
 	$stale_templates = get_posts(
 		array(
 			'post_type'      => array( 'wp_template', 'wp_template_part' ),
-			'post_name__in'  => array( 'front-page', 'footer' ),
+			'post_name__in'  => array( 'front-page', 'footer', 'single' ),
 			'post_status'    => array( 'publish', 'draft', 'auto-draft', 'private' ),
 			'posts_per_page' => -1,
 			'tax_query'      => array(
@@ -524,3 +524,315 @@ function sagely_chic_handle_subscribe( WP_REST_Request $request ) {
 		200
 	);
 }
+
+/**
+ * Removes a duplicate leading image block inside single-post content when it matches
+ * the post's Featured Image so posts do not display the same hero photo twice.
+ *
+ * @param string $content Rendered post content.
+ * @return string
+ */
+function sagely_chic_dedupe_single_featured_image( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() || ! has_post_thumbnail() ) {
+		return $content;
+	}
+
+	$thumb_id = (int) get_post_thumbnail_id();
+	if ( $thumb_id <= 0 ) {
+		return $content;
+	}
+
+	$trimmed = ltrim( $content );
+	if ( ! preg_match( '/^(<figure\b[^>]*>.*?<\/figure>|<p\b[^>]*>\s*<img\b[^>]*>\s*<\/p>)/is', $trimmed, $match ) ) {
+		return $content;
+	}
+
+	$leading_block = $match[1];
+	$is_duplicate  = strpos( $leading_block, 'wp-image-' . $thumb_id ) !== false;
+
+	if ( ! $is_duplicate ) {
+		$thumb_url = wp_get_attachment_image_url( $thumb_id, 'full' );
+		if ( $thumb_url && preg_match( '/src=["\']([^"\']+)["\']/i', $leading_block, $src_match ) ) {
+			$thumb_base = preg_replace( '/(-\d+x\d+|-scaled)?\.[a-z0-9]+$/i', '', basename( wp_parse_url( $thumb_url, PHP_URL_PATH ) ) );
+			$lead_base  = preg_replace( '/(-\d+x\d+|-scaled)?\.[a-z0-9]+$/i', '', basename( wp_parse_url( $src_match[1], PHP_URL_PATH ) ) );
+			if ( $thumb_base !== '' && $thumb_base === $lead_base ) {
+				$is_duplicate = true;
+			}
+		}
+	}
+
+	if ( ! $is_duplicate ) {
+		return $content;
+	}
+
+	return ltrim( substr( $trimmed, strlen( $leading_block ) ) );
+}
+add_filter( 'the_content', 'sagely_chic_dedupe_single_featured_image', 20 );
+
+/**
+ * Renders the single-post breadcrumb navigation: Home » Category » Post Title.
+ *
+ * @return string
+ */
+function sagely_chic_breadcrumbs_shortcode() {
+	if ( ! is_singular() ) {
+		return '';
+	}
+
+	$post_id    = get_the_ID();
+	$categories = get_the_category( $post_id );
+	$primary    = null;
+
+	if ( ! empty( $categories ) ) {
+		foreach ( $categories as $cat ) {
+			if ( $cat->slug !== 'uncategorized' ) {
+				$primary = $cat;
+				break;
+			}
+		}
+		if ( ! $primary ) {
+			$primary = $categories[0];
+		}
+	}
+
+	$parts   = array();
+	$parts[] = '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'sagely-chic' ) . '</a>';
+
+	if ( $primary ) {
+		$parts[] = '<span class="sagely-breadcrumbs__sep" aria-hidden="true">&raquo;</span>';
+		$parts[] = '<a href="' . esc_url( get_category_link( $primary->term_id ) ) . '">' . esc_html( $primary->name ) . '</a>';
+	}
+
+	$parts[] = '<span class="sagely-breadcrumbs__sep" aria-hidden="true">&raquo;</span>';
+	$parts[] = '<span class="sagely-breadcrumbs__current">' . esc_html( get_the_title( $post_id ) ) . '</span>';
+
+	return '<nav class="sagely-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'sagely-chic' ) . '">' . implode( ' ', $parts ) . '</nav>';
+}
+add_shortcode( 'sagely_breadcrumbs', 'sagely_chic_breadcrumbs_shortcode' );
+
+/**
+ * Renders the single-post publication date and author line ("Date by Sandra Iliya").
+ *
+ * @return string
+ */
+function sagely_chic_post_meta_shortcode() {
+	if ( ! is_singular() ) {
+		return '';
+	}
+
+	$post_id      = get_the_ID();
+	$author_id    = (int) get_post_field( 'post_author', $post_id );
+	$display_name = trim( (string) get_the_author_meta( 'display_name', $author_id ) );
+	if ( $display_name === '' || strcasecmp( $display_name, 'Sandra' ) === 0 ) {
+		$display_name = 'Sandra Iliya';
+	}
+
+	$author_url = get_author_posts_url( $author_id );
+	$date_iso   = get_the_date( 'c', $post_id );
+	$date_text  = get_the_date( '', $post_id );
+
+	return sprintf(
+		'<div class="sagely-single-meta"><time datetime="%1$s">%2$s</time> <span class="sagely-single-meta__by">%3$s</span> <a class="sagely-single-meta__author" href="%4$s">%5$s</a></div>',
+		esc_attr( $date_iso ),
+		esc_html( $date_text ),
+		esc_html__( 'by', 'sagely-chic' ),
+		esc_url( $author_url ),
+		esc_html( $display_name )
+	);
+}
+add_shortcode( 'sagely_post_meta', 'sagely_chic_post_meta_shortcode' );
+
+/**
+ * Renders outlined square share buttons (Facebook, Pinterest, X) below the featured image.
+ *
+ * @return string
+ */
+function sagely_chic_share_buttons_shortcode() {
+	if ( ! is_singular() ) {
+		return '';
+	}
+
+	$post_id   = get_the_ID();
+	$permalink = rawurlencode( get_permalink( $post_id ) );
+	$title     = rawurlencode( get_the_title( $post_id ) );
+	$media_url = get_the_post_thumbnail_url( $post_id, 'full' );
+	$media     = $media_url ? rawurlencode( $media_url ) : '';
+
+	$fb_url  = 'https://www.facebook.com/sharer/sharer.php?u=' . $permalink;
+	$pin_url = 'https://pinterest.com/pin/create/button/?url=' . $permalink . ( $media ? '&media=' . $media : '' ) . '&description=' . $title;
+	$x_url   = 'https://twitter.com/intent/tweet?url=' . $permalink . '&text=' . $title;
+
+	ob_start();
+	?>
+	<div class="sagely-share-row" aria-label="<?php esc_attr_e( 'Share this article', 'sagely-chic' ); ?>">
+		<a class="sagely-share-btn sagely-share-btn--facebook" href="<?php echo esc_url( $fb_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on Facebook', 'sagely-chic' ); ?>">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+		</a>
+		<a class="sagely-share-btn sagely-share-btn--pinterest" href="<?php echo esc_url( $pin_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on Pinterest', 'sagely-chic' ); ?>">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.88 1.54 1.88 1.85 0 3.27-1.95 3.27-4.76 0-2.49-1.79-4.23-4.34-4.23-2.96 0-4.69 2.22-4.69 4.51 0 .89.34 1.85.77 2.37.08.1.1.19.07.3-.08.33-.26 1.04-.29 1.19-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.35 6.93-6.35 3.64 0 6.47 2.59 6.47 6.06 0 3.61-2.28 6.52-5.44 6.52-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.13.47 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+		</a>
+		<a class="sagely-share-btn sagely-share-btn--x" href="<?php echo esc_url( $x_url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Share on X', 'sagely-chic' ); ?>">
+			<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+		</a>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'sagely_share_buttons', 'sagely_chic_share_buttons_shortcode' );
+
+/**
+ * Renders the single-post footer: categories, previous post, and next post links in Army Green.
+ *
+ * @return string
+ */
+function sagely_chic_post_footer_shortcode() {
+	if ( ! is_singular( 'post' ) ) {
+		return '';
+	}
+
+	$post_id    = get_the_ID();
+	$categories = get_the_category( $post_id );
+	$cat_links  = array();
+
+	if ( ! empty( $categories ) ) {
+		foreach ( $categories as $cat ) {
+			$cat_links[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '">' . esc_html( $cat->name ) . '</a>';
+		}
+	}
+
+	$prev_post = get_previous_post();
+	$next_post = get_next_post();
+
+	if ( empty( $cat_links ) && ! $prev_post && ! $next_post ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<div class="sagely-post-footer-nav">
+		<?php if ( ! empty( $cat_links ) ) : ?>
+			<div class="sagely-post-footer-nav__row">
+				<span class="sagely-post-footer-nav__icon" aria-hidden="true">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+				</span>
+				<span class="sagely-post-footer-nav__links"><?php echo wp_kses_post( implode( ', ', $cat_links ) ); ?></span>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $prev_post ) : ?>
+			<div class="sagely-post-footer-nav__row">
+				<span class="sagely-post-footer-nav__icon" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+				</span>
+				<a class="sagely-post-footer-nav__links" href="<?php echo esc_url( get_permalink( $prev_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $prev_post->ID ) ); ?></a>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $next_post ) : ?>
+			<div class="sagely-post-footer-nav__row">
+				<span class="sagely-post-footer-nav__icon" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+				</span>
+				<a class="sagely-post-footer-nav__links" href="<?php echo esc_url( get_permalink( $next_post->ID ) ); ?>"><?php echo esc_html( get_the_title( $next_post->ID ) ); ?></a>
+			</div>
+		<?php endif; ?>
+	</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'sagely_post_footer', 'sagely_chic_post_footer_shortcode' );
+
+/**
+ * Renders the framed Sandra Iliya author bio box at the end of single posts.
+ *
+ * @return string
+ */
+function sagely_chic_author_bio_shortcode() {
+	if ( ! is_singular( 'post' ) ) {
+		return '';
+	}
+
+	$avatar_url = get_theme_file_uri( 'assets/images/author-sandra-selfie.jpg' );
+	$about_url  = home_url( '/about-us/' );
+
+	ob_start();
+	?>
+	<aside class="sagely-single-author-box" aria-label="<?php esc_attr_e( 'About Sandra Iliya', 'sagely-chic' ); ?>">
+		<figure class="sagely-single-author-box__photo">
+			<img src="<?php echo esc_url( $avatar_url ); ?>" alt="<?php esc_attr_e( 'Sandra Iliya', 'sagely-chic' ); ?>" />
+		</figure>
+		<p class="sagely-single-author-box__bio">
+			<strong><?php esc_html_e( 'Sandra Iliya', 'sagely-chic' ); ?></strong>
+			<?php esc_html_e( 'here, founder and Senior Editor of Narc Spotlight. After spending almost two years in a coercive relationship, I launched this site to help people recognise narcissistic behaviour, understand the patterns behind toxic relationships, and rebuild trust in themselves.', 'sagely-chic' ); ?>
+			<a href="<?php echo esc_url( $about_url ); ?>"><?php esc_html_e( 'Learn More!', 'sagely-chic' ); ?></a>
+		</p>
+		<div class="sagely-single-author-box__socials">
+			<a class="sagely-single-author-box__social-btn" href="https://pin.it/7z5WK98LG" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Pinterest', 'sagely-chic' ); ?>">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.54c0-1.45.84-2.53 1.88-2.53.89 0 1.32.67 1.32 1.47 0 .9-.57 2.24-.87 3.48-.25 1.04.52 1.88 1.54 1.88 1.85 0 3.27-1.95 3.27-4.76 0-2.49-1.79-4.23-4.34-4.23-2.96 0-4.69 2.22-4.69 4.51 0 .89.34 1.85.77 2.37.08.1.1.19.07.3-.08.33-.26 1.04-.29 1.19-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.35 6.93-6.35 3.64 0 6.47 2.59 6.47 6.06 0 3.61-2.28 6.52-5.44 6.52-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.31 2.04.47 3.13.47 5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+			</a>
+			<a class="sagely-single-author-box__social-btn" href="mailto:contact@narcspotlight.xyz" aria-label="<?php esc_attr_e( 'Email Sandra', 'sagely-chic' ); ?>">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+			</a>
+		</div>
+	</aside>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'sagely_author_bio', 'sagely_chic_author_bio_shortcode' );
+
+/**
+ * Renders the cream related-posts strip below single posts using the current post's categories.
+ *
+ * @return string
+ */
+function sagely_chic_related_posts_shortcode() {
+	if ( ! is_singular( 'post' ) ) {
+		return '';
+	}
+
+	$post_id    = get_the_ID();
+	$cat_ids    = wp_get_post_categories( $post_id );
+	$query_args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => 5,
+		'post__not_in'        => array( $post_id ),
+		'ignore_sticky_posts' => true,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+	);
+
+	if ( ! empty( $cat_ids ) ) {
+		$query_args['category__in'] = $cat_ids;
+	}
+
+	$related = new WP_Query( $query_args );
+	if ( ! $related->have_posts() && ! empty( $cat_ids ) ) {
+		unset( $query_args['category__in'] );
+		$related = new WP_Query( $query_args );
+	}
+
+	if ( ! $related->have_posts() ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<section class="sagely-related-posts" aria-label="<?php esc_attr_e( 'Related Posts', 'sagely-chic' ); ?>">
+		<div class="sagely-related-posts__inner">
+			<ul class="sagely-related-posts__list">
+				<?php
+				while ( $related->have_posts() ) :
+					$related->the_post();
+					?>
+					<li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+				<?php endwhile; ?>
+			</ul>
+		</div>
+	</section>
+	<?php
+	wp_reset_postdata();
+
+	return ob_get_clean();
+}
+add_shortcode( 'sagely_related_posts', 'sagely_chic_related_posts_shortcode' );

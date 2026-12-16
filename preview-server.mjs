@@ -267,8 +267,9 @@ function renderPreviewHtml() {
 </head>
 <body>
   <div class="preview-toolbar">
-    <span><strong>Narc Spotlight</strong> — Header &amp; Search Preview (Ready to sync to GitHub)</span>
+    <span><strong>Narc Spotlight</strong> — Homepage &amp; Post Preview (Ready to sync to GitHub)</span>
     <div class="preview-toolbar__actions">
+      <a class="preview-toolbar__btn preview-toolbar__btn--secondary" href="/post-preview">View Post Template</a>
       <a class="preview-toolbar__btn js-zip-download" href="/sagely-chic-repo.zip" download="sagely-chic-repo.zip">Download Repo Zip (.zip)</a>
       <a class="preview-toolbar__btn preview-toolbar__btn--secondary js-zip-download" href="/sagely-chic.zip" download="sagely-chic.zip">Download WP Theme Zip (.zip)</a>
     </div>
@@ -520,12 +521,94 @@ function renderPreviewHtml() {
 </html>`;
 }
 
+function renderSinglePostPreviewHtml() {
+  return renderPreviewHtml()
+    .replace(
+      /<main>[\s\S]*?<\/main>/,
+      `<main class="sagely-inner-main sagely-single-main">
+        <article class="sagely-single-article">
+          <nav class="sagely-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="sagely-breadcrumbs__sep" aria-hidden="true">&raquo;</span>
+            <a href="/category/surviving-the-toxic-cycle/">Surviving the Toxic Cycle</a>
+            <span class="sagely-breadcrumbs__sep" aria-hidden="true">&raquo;</span>
+            <span class="sagely-breadcrumbs__current">How to Silence a Narcissist with Just One Text</span>
+          </nav>
+          <h1 class="sagely-single-title">How to Silence a Narcissist with Just One Text</h1>
+          <div class="sagely-single-meta">
+            <time datetime="2026-07-07">July 7, 2026</time>
+            <span class="sagely-single-meta__by">by</span>
+            <a class="sagely-single-meta__author" href="/author/sandra-iliya/">Sandra Iliya</a>
+          </div>
+          <figure class="sagely-single-featured">
+            <img src="/assets/images/cat-narc-tactic-exposed.jpeg" alt="How to Silence a Narcissist with Just One Text" />
+          </figure>
+          <div class="sagely-share-row" aria-label="Share this article">
+            <a class="sagely-share-btn sagely-share-btn--facebook" href="#preview" aria-label="Share on Facebook">f</a>
+            <a class="sagely-share-btn sagely-share-btn--pinterest" href="#preview" aria-label="Share on Pinterest">P</a>
+            <a class="sagely-share-btn sagely-share-btn--x" href="#preview" aria-label="Share on X">X</a>
+          </div>
+          <div class="sagely-single-content">
+            <p>Understanding <strong>narcissistic patterns</strong> gets much easier when you stop reacting to every provocation and start watching the cycle behind the words.</p>
+            <h2>What Makes a Response Actually Work?</h2>
+            <p>Instead of explaining yourself in paragraphs, look for replies that give the narcissist zero emotional fuel. Learn more in <a href="/category/healing-and-recovery/">Healing and Recovery</a>.</p>
+            <ul>
+              <li>Keep your message short, neutral, and impossible to argue with</li>
+              <li>Avoid defending your intentions or justifying clear boundaries</li>
+              <li>End the conversation once you have stated what will happen next</li>
+            </ul>
+          </div>
+          <div class="sagely-post-footer-nav">
+            <div class="sagely-post-footer-nav__row">
+              <span class="sagely-post-footer-nav__icon" aria-hidden="true">&#128193;</span>
+              <span class="sagely-post-footer-nav__links"><a href="/category/surviving-the-toxic-cycle/">Surviving the Toxic Cycle</a></span>
+            </div>
+            <div class="sagely-post-footer-nav__row">
+              <span class="sagely-post-footer-nav__icon" aria-hidden="true">&lsaquo;</span>
+              <a class="sagely-post-footer-nav__links" href="#preview">The Last Thing My Narcissistic Ex Controlled Was My Hope for Closure</a>
+            </div>
+            <div class="sagely-post-footer-nav__row">
+              <span class="sagely-post-footer-nav__icon" aria-hidden="true">&rsaquo;</span>
+              <a class="sagely-post-footer-nav__links" href="#preview">7 Subtle Ways Trauma Bonding Keeps You Questioning Yourself</a>
+            </div>
+          </div>
+          <aside class="sagely-single-author-box">
+            <figure class="sagely-single-author-box__photo">
+              <img src="/assets/images/author-sandra-selfie.jpg" alt="Sandra Iliya" />
+            </figure>
+            <p class="sagely-single-author-box__bio"><strong>Sandra Iliya</strong> here, founder and Senior Editor of Narc Spotlight. After spending almost two years in a coercive relationship, I launched this site to help people recognise narcissistic behaviour, understand the patterns behind toxic relationships, and rebuild trust in themselves. <a href="/about-us/">Learn More!</a></p>
+            <div class="sagely-single-author-box__socials">
+              <a class="sagely-single-author-box__social-btn" href="https://pin.it/7z5WK98LG" target="_blank" rel="noopener noreferrer">P</a>
+              <a class="sagely-single-author-box__social-btn" href="mailto:contact@narcspotlight.xyz">M</a>
+            </div>
+          </aside>
+        </article>
+        <section class="sagely-related-posts">
+          <div class="sagely-related-posts__inner">
+            <ul class="sagely-related-posts__list">
+              <li><a href="#preview">The Last Thing My Narcissistic Ex Controlled Was My Hope for Closure</a></li>
+              <li><a href="#preview">How Silent Treatment Trains You to Doubt Your Own Memory</a></li>
+              <li><a href="#preview">Why Hoovers Happen Right When You Finally Feel Calm</a></li>
+            </ul>
+          </div>
+        </section>
+      </main>`
+    )
+    .replace('href="/post-preview">View Post Template</a>', 'href="/">View Homepage</a>');
+}
+
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
 
   if (urlPath === '/' || urlPath === '/index.html') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(renderPreviewHtml());
+    return;
+  }
+
+  if (urlPath === '/post-preview') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(renderSinglePostPreviewHtml());
     return;
   }
 
